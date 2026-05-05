@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog | Travel Tips, Cab Routes & Prayagraj Guides | Prayagraj Cab</title>
+  <meta name="description" content="Read the latest travel tips, cab route guides, sightseeing ideas and Prayagraj news from Prayagraj Cab. Expert advice on Kumbh Mela, Varanasi, Ayodhya trips & more."/>
+  <meta name="keywords" content="Prayagraj cab blog, taxi tips Prayagraj, Prayagraj travel guide, Kumbh Mela cab tips, Prayagraj to Varanasi guide, best places Prayagraj, Allahabad travel blog, Sangam tour guide, outstation cab tips, pilgrimage travel India, cab booking tips Prayagraj"/>
+  <link rel="canonical" href="https://prayagrajcab.com/blog.html"/>
+  <meta property="og:title" content="Blog — Prayagraj Cab Travel Tips & Guides"/>
+  <meta property="og:description" content="Travel tips, cab routes, sightseeing guides and pilgrimage advice from Prayagraj Cab experts."/>
+  <meta property="og:url" content="https://prayagrajcab.com/blog.html"/>
+  <link rel="icon" type="image/png" href="assets/images/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Blog specific ── */
+
+    /* GBP sync notice */
+    .gbp-notice {
+      background: linear-gradient(135deg,rgba(37,211,102,.08),rgba(37,211,102,.04));
+      border: 1px solid rgba(37,211,102,.25); border-radius: var(--r-m);
+      padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+      margin-bottom: 36px; font-size: .83rem; color: var(--body);
+    }
+    .gbp-dot { width: 10px; height: 10px; border-radius: 50%; background: #25D366; flex-shrink: 0; animation: gbpPulse 2s infinite; }
+    @keyframes gbpPulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}70%{box-shadow:0 0 0 8px rgba(37,211,102,0)} }
+    .gbp-notice strong { color: #16a34a; }
+
+    /* Blog layout */
+    .blog-layout { display: grid; grid-template-columns: 1fr 320px; gap: 40px; align-items: start; }
+
+    /* Category filter */
+    .cat-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .cat-btn {
+      padding: 8px 20px; border-radius: var(--r-p);
+      font-size: .82rem; font-weight: 700; letter-spacing: .03em;
+      border: 1.5px solid var(--border); color: var(--muted);
+      background: transparent; cursor: pointer; transition: all var(--t2);
+    }
+    .cat-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+    .cat-btn.active { background: linear-gradient(135deg, var(--gold-lt), var(--gold)); color: #fff; border-color: transparent; }
+
+    /* Blog grid */
+    .blog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .blog-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-l); overflow: hidden;
+      transition: transform var(--t2), box-shadow var(--t2), border-color var(--t2);
+      display: flex; flex-direction: column;
+    }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-l); border-color: var(--border-gold); }
+    .blog-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 0.9fr; }
+    .blog-img { height: 210px; overflow: hidden; position: relative; flex-shrink: 0; }
+    .blog-card.featured .blog-img { height: 100%; min-height: 260px; }
+    .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .blog-card:hover .blog-img img { transform: scale(1.06); }
+    .blog-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(29,33,53,.6) 0%, transparent 55%); }
+    .blog-cat-tag { position: absolute; top: 12px; left: 12px; }
+    .blog-source-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(37,211,102,.9); color: #fff;
+      font-size: .65rem; font-weight: 700; padding: 3px 9px;
+      border-radius: var(--r-p); letter-spacing: .08em; text-transform: uppercase;
+    }
+    .blog-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .blog-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .blog-date { font-size: .73rem; color: var(--muted); }
+    .blog-date::before { content: '📅 '; }
+    .blog-title { font-size: 1.12rem; margin-bottom: 10px; line-height: 1.3; color: var(--ink); }
+    .blog-card.featured .blog-title { font-size: 1.4rem; }
+    .blog-title a { color: inherit; transition: color var(--t1); }
+    .blog-title a:hover { color: var(--gold); }
+    .blog-excerpt { font-size: .84rem; color: var(--muted); line-height: 1.72; flex: 1; margin-bottom: 16px; }
+    .blog-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+    .blog-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .blog-tag { font-size: .67rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); background: var(--gold-pale); border: 1px solid var(--border-gold); padding: 2px 8px; border-radius: var(--r-p); }
+    .blog-read { font-size: .78rem; font-weight: 700; color: var(--gold); white-space: nowrap; transition: gap var(--t1); display: flex; align-items: center; gap: 4px; }
+    .blog-read:hover { gap: 8px; }
+
+    /* Loading skeleton */
+    .blog-skeleton { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .skeleton-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-l); overflow: hidden; }
+    .skeleton-img { height: 210px; background: linear-gradient(90deg, var(--bg2) 25%, var(--bg) 50%, var(--bg2) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+    .skeleton-body { padding: 22px; }
+    .skeleton-line { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--bg2) 25%, var(--bg) 50%, var(--bg2) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; margin-bottom: 10px; }
+    .skeleton-line.short { width: 60%; }
+    .skeleton-line.long { width: 90%; }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* No posts message */
+    .no-posts { text-align: center; padding: 60px 24px; color: var(--muted); }
+    .no-posts svg { width: 64px; height: 64px; fill: var(--border); margin: 0 auto 16px; }
+
+    /* Pagination */
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+    .page-btn {
+      width: 40px; height: 40px; border-radius: var(--r-s);
+      border: 1.5px solid var(--border); background: var(--card);
+      font-size: .87rem; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: all var(--t2); display: flex; align-items: center; justify-content: center;
+    }
+    .page-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .page-btn.active { background: linear-gradient(135deg,var(--gold-lt),var(--gold)); color: #fff; border-color: transparent; }
+
+    /* Blog Sidebar */
+    .blog-sidebar { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 96px; }
+    .sidebar-widget { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-l); overflow: hidden; }
+    .widget-head { background: var(--bg2); padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: var(--gold); }
+    .widget-body { padding: 20px; }
+
+    /* Recent posts widget */
+    .recent-post { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .recent-post:last-child { border-bottom: none; padding-bottom: 0; }
+    .recent-thumb { width: 60px; height: 50px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .recent-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .recent-info h4 { font-size: .82rem; font-weight: 600; color: var(--ink); margin-bottom: 3px; line-height: 1.4; }
+    .recent-info h4 a { color: inherit; transition: color var(--t1); }
+    .recent-info h4 a:hover { color: var(--gold); }
+    .recent-info span { font-size: .71rem; color: var(--muted); }
+
+    /* Categories widget */
+    .cat-list { display: flex; flex-direction: column; gap: 8px; }
+    .cat-list-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: var(--r-s); cursor: pointer; transition: background var(--t1), color var(--t1); font-size: .85rem; color: var(--body); }
+    .cat-list-item:hover { background: var(--gold-pale); color: var(--gold); }
+    .cat-count { background: var(--bg2); border-radius: var(--r-p); padding: 2px 8px; font-size: .72rem; font-weight: 700; color: var(--muted); }
+
+    /* Book CTA widget */
+    .book-widget { background: linear-gradient(135deg, var(--gold-dk), var(--gold)); border-radius: var(--r-l); padding: 24px; text-align: center; }
+    .book-widget h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
+    .book-widget p { font-size: .8rem; color: rgba(255,255,255,.8); margin-bottom: 16px; line-height: 1.55; }
+
+    /* Blog modal / post expand */
+    .post-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(29,33,53,.85); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity var(--t2); }
+    .post-modal.open { opacity: 1; pointer-events: all; }
+    .post-modal-inner { background: var(--card); border-radius: var(--r-xl); max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; transform: translateY(20px); transition: transform var(--t2); box-shadow: var(--shadow-l); }
+    .post-modal.open .post-modal-inner { transform: translateY(0); }
+    .post-modal-img { width: 100%; height: 280px; object-fit: cover; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+    .post-modal-body { padding: 32px; }
+    .post-modal-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; background: rgba(29,33,53,.7); border: none; color: #fff; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); transition: background var(--t1); }
+    .post-modal-close:hover { background: rgba(29,33,53,.9); }
+    .post-modal-cat { margin-bottom: 10px; }
+    .post-modal-title { font-size: clamp(1.3rem,2.5vw,1.9rem); margin-bottom: 8px; }
+    .post-modal-meta { font-size: .78rem; color: var(--muted); margin-bottom: 20px; }
+    .post-modal-content { font-size: .93rem; color: var(--body); line-height: 1.85; white-space: pre-line; }
+    .post-modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    /* Responsive */
+    @media (max-width: 1000px) { .blog-layout { grid-template-columns: 1fr; } .blog-sidebar { position: static; } }
+    @media (max-width: 700px) { .blog-grid { grid-template-columns: 1fr; } .blog-card.featured { grid-column: auto; display: flex; flex-direction: column; } .blog-card.featured .blog-img { height: 210px; } }
+    @media (max-width: 500px) { .blog-skeleton { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar"><div class="container topbar-inner">
+  <div class="tb-group">
+    <div class="tb-item"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><a href="tel:+919219881996">+91 92198 81996</a></div>
+    <div class="tb-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:info@prayagrajcab.com">info@prayagrajcab.com</a></div>
+  </div>
+  <div class="tb-group"><div class="tb-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg>Available 24 Hours · 7 Days a Week</div></div>
+</div></div>
+
+<!-- NAVBAR -->
+<header><nav class="navbar"><div class="container nav-inner">
+  <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>Prayagraj<em>Cab</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+    <li><a href="booking.html">Book Cab</a></li><li><a href="services.html">Services</a></li>
+    <li><a href="#">Packages <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></a>
+      <div class="dropdown"><a href="packages/Airport.html">✈️ Airport Pickup</a><a href="packages/Local.html">🏛️ Local Sightseeing</a><a href="packages/varansi.html">🕌 → Varanasi</a><a href="packages/triangle.html">🔺 Triangle Tour</a><a href="packages/gaya.html">🙏 → Gaya</a><a href="packages/ayodhya.html">🛕 → Ayodhya</a><a href="packages/lucknow.html">🏰 → Lucknow</a></div></li>
+    <li><a href="#">Car Rentals <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></a>
+      <div class="dropdown"><a href="Cars/Dzire.html">🚗 Swift Dzire — ₹11/km</a><a href="Cars/Crysta.html">🚙 Innova Crysta — ₹17/km</a><a href="Cars/Urbania.html">🚌 Urbania — ₹30/km</a></div></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:14px;flex-shrink:0">
+    <div class="nav-phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><div><a href="tel:+919219881996" style="color:var(--ink)">+91 92198 81996</a><small>24/7 Available</small></div></div>
+    <a href="booking.html" class="nav-cta" style="display:inline-flex;align-items:center;gap:6px">Book Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</div></nav></header>
+<nav class="mobile-nav" id="mobileNav"><div class="m-section">Main</div><a href="index.html">Home <span>›</span></a><a href="about.html">About <span>›</span></a><a href="booking.html">Book Cab <span>›</span></a><a href="services.html">Services <span>›</span></a><a href="blog.html">Blog <span>›</span></a><a href="contact-us.html">Contact <span>›</span></a><a href="booking.html" class="m-book">🚕 Book Your Cab Now</a></nav>
+
+<main>
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb"><a href="index.html">Home</a><span>Blog</span></nav>
+    <h1>Travel <em style="color:var(--gold-lt);font-style:italic">Tips & Guides</em></h1>
+    <p>Expert advice on cab routes, pilgrimage travel, Prayagraj sightseeing, and everything you need to know for a smooth journey.</p>
+  </div>
+</section>
+
+<!-- BLOG MAIN -->
+<section style="background:var(--bg2);padding:var(--py) 0">
+  <div class="container">
+    <div class="blog-layout">
+
+      <!-- MAIN CONTENT -->
+      <div>
+        <!-- GBP Sync Notice -->
+        <div class="gbp-notice" id="gbpNotice" style="display:none">
+          <div class="gbp-dot"></div>
+          <div><strong>Live from Google Business Profile</strong> — These posts are automatically synced from our GBP. <a href="https://g.co/kgs/prayagrajcab" target="_blank" rel="noopener" style="color:var(--gold)">View our GBP →</a></div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="cat-filter" id="catFilter">
+          <button class="cat-btn active" data-cat="all">All Posts</button>
+          <button class="cat-btn" data-cat="Travel Tips">Travel Tips</button>
+          <button class="cat-btn" data-cat="Route Guide">Route Guides</button>
+          <button class="cat-btn" data-cat="Sightseeing">Sightseeing</button>
+          <button class="cat-btn" data-cat="Tour Packages">Packages</button>
+          <button class="cat-btn" data-cat="Pilgrimage">Pilgrimage</button>
+          <button class="cat-btn" data-cat="Offers">Offers</button>
+        </div>
+
+        <!-- Blog Grid (JS populated) -->
+        <div id="blogGrid">
+          <!-- Skeleton loading -->
+          <div class="blog-skeleton" id="blogSkeleton">
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line"></div></div></div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="blog-sidebar">
+
+        <!-- Recent Posts Widget (JS populated) -->
+        <div class="sidebar-widget">
+          <div class="widget-head">Recent Posts</div>
+          <div class="widget-body" id="recentWidget"><div class="skeleton-line long"></div><div class="skeleton-line" style="margin-top:8px"></div></div>
+        </div>
+
+        <!-- Categories Widget (JS populated) -->
+        <div class="sidebar-widget">
+          <div class="widget-head">Categories</div>
+          <div class="widget-body"><div class="cat-list" id="catWidget"></div></div>
+        </div>
+
+        <!-- Book CTA -->
+        <div class="book-widget">
+          <h3>Need a Cab in Prayagraj?</h3>
+          <p>Book online instantly — airport pickup, local sightseeing or outstation. 24/7 available.</p>
+          <a href="booking.html" class="btn btn-white" style="width:100%;justify-content:center;font-size:.88rem">🚕 Book Now →</a>
+        </div>
+
+        <!-- Popular Routes Widget -->
+        <div class="sidebar-widget">
+          <div class="widget-head">Popular Routes</div>
+          <div class="widget-body">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <a href="packages/Local.html" style="display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--body);padding:8px 0;border-bottom:1px solid var(--border);transition:color var(--t1)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--body)'">🏛️ Local Sightseeing <span style="color:var(--gold);font-weight:700">₹4,000+</span></a>
+              <a href="packages/varansi.html" style="display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--body);padding:8px 0;border-bottom:1px solid var(--border);transition:color var(--t1)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--body)'">🕌 → Varanasi <span style="color:var(--gold);font-weight:700">₹3,500+</span></a>
+              <a href="packages/ayodhya.html" style="display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--body);padding:8px 0;border-bottom:1px solid var(--border);transition:color var(--t1)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--body)'">🛕 → Ayodhya <span style="color:var(--gold);font-weight:700">₹7,500+</span></a>
+              <a href="packages/triangle.html" style="display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--body);padding:8px 0;border-bottom:1px solid var(--border);transition:color var(--t1)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--body)'">🔺 Triangle Tour <span style="color:var(--gold);font-weight:700">₹15,500+</span></a>
+              <a href="packages/Airport.html" style="display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--body);padding:8px 0;transition:color var(--t1)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--body)'">✈️ Airport Pickup <span style="color:var(--gold);font-weight:700">₹800+</span></a>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- POST MODAL -->
+<div class="post-modal" id="postModal" role="dialog" aria-modal="true" aria-label="Blog post">
+  <div class="post-modal-inner" id="postModalInner">
+    <button class="post-modal-close" id="modalClose" aria-label="Close post">✕</button>
+    <img id="modalImg" class="post-modal-img" src="" alt=""/>
+    <div class="post-modal-body">
+      <div class="post-modal-cat" id="modalCat"></div>
+      <h2 class="post-modal-title" id="modalTitle"></h2>
+      <div class="post-modal-meta" id="modalMeta"></div>
+      <div class="post-modal-content" id="modalContent"></div>
+      <div class="post-modal-tags" id="modalTags"></div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="booking.html" class="btn btn-gold btn-sm">🚕 Book a Cab Now</a>
+        <a id="modalGBPLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="display:none">View on Google →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer><div class="container">
+  <div class="footer-grid">
+    <div class="footer-about"><a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="white"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>Prayagraj<em style="color:var(--gold-lt)">Cab</em></a><p>Your trusted partner for safe, comfortable &amp; reliable cab services in Prayagraj. Airport transfers, outstation cabs, local sightseeing — 24/7.</p></div>
+    <div class="footer-col"><h4>Blog Topics</h4><ul><li><a href="blog.html">Travel Tips</a></li><li><a href="blog.html">Route Guides</a></li><li><a href="blog.html">Pilgrimage Travel</a></li><li><a href="blog.html">Sightseeing</a></li><li><a href="blog.html">Cab Packages</a></li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="booking.html">Book a Cab</a></li><li><a href="services.html">Services</a></li><li><a href="contact-us.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Info</h4><div class="fc-row"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><a href="tel:+919219881996">+91 92198 81996</a></div><div class="fc-row"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:info@prayagrajcab.com">info@prayagrajcab.com</a></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 <a href="index.html">Prayagraj Cab</a>. All Rights Reserved.</span><span>Travel Blog — Prayagraj &amp; Beyond</span></div>
+</div></footer>
+<a href="https://wa.me/919219881996" class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script src="script.js" defer></script>
+<script>
+/* ================================================================
+   BLOG ENGINE — Fetches blog-posts.json (or Cloudflare Worker URL)
+   To enable GBP auto-sync: replace BLOG_DATA_URL with your Worker URL
+================================================================ */
+const BLOG_DATA_URL = 'blog-posts.json';
+// const BLOG_DATA_URL = 'https://prayagrajcab-blog.YOUR-SUBDOMAIN.workers.dev/blog-posts';
+
+const POSTS_PER_PAGE = 6;
+let allPosts = [];
+let filtered  = [];
+let currentPage = 1;
+let activeCat   = 'all';
+
+/* ── Fetch & bootstrap ── */
+async function loadBlog() {
+  try {
+    const res  = await fetch(BLOG_DATA_URL + '?t=' + Date.now());
+    allPosts   = await res.json();
+
+    const hasGBP = allPosts.some(p => p.source === 'gbp');
+    if (hasGBP) document.getElementById('gbpNotice').style.display = 'flex';
+
+    buildSidebar();
+    filterPosts('all');
+  } catch (e) {
+    document.getElementById('blogGrid').innerHTML = `<div class="no-posts"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><p>Unable to load posts. Please refresh.</p></div>`;
+  }
+}
+
+/* ── Filter posts by category ── */
+function filterPosts(cat) {
+  activeCat    = cat;
+  currentPage  = 1;
+  filtered     = cat === 'all' ? [...allPosts] : allPosts.filter(p => p.category === cat);
+
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderGrid();
+  renderPagination();
+}
+
+/* ── Render blog grid ── */
+function renderGrid() {
+  const skeleton = document.getElementById('blogSkeleton');
+  if (skeleton) skeleton.remove();
+
+  const start = (currentPage - 1) * POSTS_PER_PAGE;
+  const page  = filtered.slice(start, start + POSTS_PER_PAGE);
+  const grid  = document.getElementById('blogGrid');
+
+  if (!page.length) {
+    grid.innerHTML = `<div class="no-posts"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.35C18 2.99 16.76 2 15.25 2c-.86 0-1.63.37-2.16.94L12 4.08l-1.09-1.14C10.38 2.37 9.61 2 8.75 2 7.24 2 6 2.99 6 4.65c0 .47.11.91.18 1.35H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg><p>No posts in this category yet.</p><a href="blog.html" class="btn btn-gold btn-sm" style="margin-top:12px">View All Posts</a></div>`;
+    return;
+  }
+
+  const cards = page.map((post, i) => buildCard(post, i === 0 && currentPage === 1 && activeCat === 'all')).join('');
+  grid.innerHTML = `<div class="blog-grid">${cards}</div>`;
+
+  // Reveal animation
+  setTimeout(() => grid.querySelectorAll('.blog-card').forEach((c,i) => { c.style.opacity=0; c.style.transform='translateY(20px)'; setTimeout(()=>{ c.style.transition=`opacity .5s ease ${i*.07}s, transform .5s ease ${i*.07}s`; c.style.opacity=1; c.style.transform='none'; },50); }), 20);
+}
+
+/* ── Build a single blog card HTML ── */
+function buildCard(post, featured = false) {
+  const date  = new Date(post.date).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+  const tags  = (post.tags || []).slice(0,3).map(t => `<span class="blog-tag">${t}</span>`).join('');
+  const gbpBadge = post.source === 'gbp' ? '<span class="blog-source-tag">Live GBP</span>' : '';
+  return `
+  <div class="blog-card${featured ? ' featured' : ''}" data-id="${post.id}">
+    <div class="blog-img">
+      <img src="${post.image}" alt="${post.title}" loading="lazy"/>
+      <div class="blog-img-overlay"></div>
+      <div class="blog-cat-tag"><span class="badge badge-dark">${post.category}</span></div>
+      ${gbpBadge}
+    </div>
+    <div class="blog-body">
+      <div class="blog-meta">
+        <span class="blog-date">${date}</span>
+      </div>
+      <h2 class="blog-title"><a href="javascript:void(0)" onclick="openPost('${post.id}')">${post.title}</a></h2>
+      <p class="blog-excerpt">${post.excerpt}</p>
+      <div class="blog-footer">
+        <div class="blog-tags">${tags}</div>
+        <a href="javascript:void(0)" class="blog-read" onclick="openPost('${post.id}')">Read More →</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── Pagination ── */
+function renderPagination() {
+  const total = Math.ceil(filtered.length / POSTS_PER_PAGE);
+  const pg    = document.getElementById('pagination');
+  if (total <= 1) { pg.innerHTML = ''; return; }
+  let html = '';
+  for (let i = 1; i <= total; i++) {
+    html += `<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  pg.innerHTML = html;
+}
+
+function goPage(n) {
+  currentPage = n;
+  renderGrid();
+  renderPagination();
+  document.querySelector('.blog-layout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── Sidebar ── */
+function buildSidebar() {
+  // Recent posts
+  const recent = allPosts.slice(0, 4);
+  document.getElementById('recentWidget').innerHTML = recent.map(p => {
+    const d = new Date(p.date).toLocaleDateString('en-IN',{month:'short',day:'numeric',year:'numeric'});
+    return `<div class="recent-post"><div class="recent-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy"/></div><div class="recent-info"><h4><a href="javascript:void(0)" onclick="openPost('${p.id}')">${p.title}</a></h4><span>${d} · ${p.category}</span></div></div>`;
+  }).join('');
+
+  // Categories
+  const cats = {};
+  allPosts.forEach(p => { cats[p.category] = (cats[p.category]||0)+1; });
+  document.getElementById('catWidget').innerHTML = Object.entries(cats).map(([cat,count]) =>
+    `<div class="cat-list-item" onclick="filterPosts('${cat}')">${cat} <span class="cat-count">${count}</span></div>`
+  ).join('');
+}
+
+/* ── Open post modal ── */
+function openPost(id) {
+  const post = allPosts.find(p => p.id === id);
+  if (!post) return;
+  const date = new Date(post.date).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('modalImg').src     = post.image;
+  document.getElementById('modalImg').alt     = post.title;
+  document.getElementById('modalCat').innerHTML = `<span class="badge badge-gold">${post.category}</span>${post.source==='gbp'?'&nbsp;<span class="badge" style="background:#25D366;color:#fff">Live GBP</span>':''}`;
+  document.getElementById('modalTitle').textContent   = post.title;
+  document.getElementById('modalMeta').textContent    = `📅 ${date}`;
+  document.getElementById('modalContent').textContent = post.content || post.excerpt;
+  document.getElementById('modalTags').innerHTML = (post.tags||[]).map(t=>`<span class="blog-tag">${t}</span>`).join('');
+  const gbpLink = document.getElementById('modalGBPLink');
+  if (post.gbpLink) { gbpLink.href = post.gbpLink; gbpLink.style.display='inline-flex'; }
+  else { gbpLink.style.display='none'; }
+  document.getElementById('postModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePost() {
+  document.getElementById('postModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closePost);
+document.getElementById('postModal').addEventListener('click', function(e) { if(e.target===this) closePost(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closePost(); });
+
+/* ── Category filter button clicks ── */
+document.getElementById('catFilter').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-btn');
+  if (btn) filterPosts(btn.dataset.cat);
+});
+
+/* ── Init ── */
+loadBlog();
+</script>
+</body>
+</html>

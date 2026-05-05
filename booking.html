@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- ═══ SEO META ═══ -->
+  <title>Book a Cab Online in Prayagraj | Instant Taxi Booking – Prayagraj Cab</title>
+  <meta name="description" content="Book your cab online in Prayagraj instantly. Choose from Sedan, SUV, or Mini Bus. Airport pickup, local sightseeing & outstation cabs. Lowest fares, GPS-tracked, 24/7. Call +91 9219881996."/>
+  <meta name="keywords" content="book cab Prayagraj online, taxi booking Prayagraj, online cab booking Allahabad, Prayagraj cab booking, instant cab booking Prayagraj, book taxi Prayagraj, Prayagraj airport cab booking, cab hire Prayagraj, taxi hire Allahabad, Swift Dzire cab Prayagraj, Innova Crysta booking Prayagraj, Tempo Traveller booking Prayagraj, cheapest cab Prayagraj, book outstation cab Prayagraj, book Prayagraj to Varanasi cab, local taxi booking Prayagraj, online taxi service Prayagraj"/>
+  <link rel="canonical" href="https://prayagrajcab.com/booking.html"/>
+
+  <!-- OG -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Book a Cab Online in Prayagraj | Instant Taxi Booking"/>
+  <meta property="og:description" content="Book your cab instantly. Airport pickup, local sightseeing & outstation trips from Prayagraj. Lowest fares, GPS-tracked AC vehicles."/>
+  <meta property="og:url" content="https://prayagrajcab.com/booking.html"/>
+  <meta property="og:image" content="https://prayagrajcab.com/assets/images/Main-1920x766.webp"/>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ReservationPackage",
+    "name": "Prayagraj Cab Online Booking",
+    "url": "https://prayagrajcab.com/booking.html",
+    "description": "Book cab online in Prayagraj for airport transfers, local sightseeing and outstation trips.",
+    "provider": {
+      "@type": "TaxiService",
+      "name": "Prayagraj Cab",
+      "telephone": "+91-9219881996"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="assets/images/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ── Booking-page specific ── */
+
+    /* ── Two-col booking layout ── */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* ── Big Booking Form ── */
+    .booking-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-m);
+    }
+    .booking-card-header {
+      background: linear-gradient(135deg, var(--bg-darker), var(--bg-dark));
+      padding: 32px 36px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .booking-card-header h2 { color: #fff; font-size: 1.8rem; margin-bottom: 8px; }
+    .booking-card-header p { color: rgba(255,255,255,0.50); font-size: 0.88rem; line-height: 1.6; }
+    .booking-steps {
+      display: flex; gap: 0; margin-top: 24px;
+    }
+    .bstep {
+      flex: 1; display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; position: relative;
+    }
+    .bstep:not(:last-child)::after {
+      content: '›';
+      position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+      color: rgba(255,255,255,0.2); font-size: 1.2rem; z-index: 1;
+    }
+    .bstep-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(201,149,42,0.18); border: 1.5px solid rgba(201,149,42,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: var(--gold-lt);
+      transition: all var(--t2);
+    }
+    .bstep.active .bstep-num { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .bstep-lbl { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.38); }
+    .bstep.active .bstep-lbl { color: rgba(255,255,255,0.85); }
+
+    .booking-card-body { padding: 36px; }
+    .booking-section-title {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em;
+      font-weight: 700; color: var(--gold); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .booking-section-title::before {
+      content: ''; width: 20px; height: 2px; background: var(--gold); border-radius: 2px;
+    }
+    .bform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .bfg { display: flex; flex-direction: column; gap: 7px; }
+    .bfg.full { grid-column: 1 / -1; }
+    .bflabel {
+      font-size: 0.73rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--body);
+    }
+    .bfinput {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--r-s); color: var(--ink); font-size: 0.92rem;
+      transition: border-color var(--t1), box-shadow var(--t1), background var(--t1);
+    }
+    .bfinput:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,149,42,0.12);
+      background: #fff;
+    }
+    .bfinput::placeholder { color: var(--muted); }
+    .bfinput option { background: #fff; color: var(--ink); }
+    .bfinput:invalid { border-color: var(--border); }
+
+    /* Trip type selector */
+    .trip-type-row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .trip-type-btn {
+      flex: 1; padding: 11px 16px; border-radius: var(--r-s);
+      border: 1.5px solid var(--border); background: var(--bg);
+      font-size: 0.84rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: all var(--t2); text-align: center;
+    }
+    .trip-type-btn.active {
+      border-color: var(--gold); color: var(--gold); background: var(--gold-pale);
+    }
+    .trip-type-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+
+    /* Car picker */
+    .car-picker { margin: 24px 0; }
+    .car-pick-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .cp-tab {
+      padding: 8px 20px; border-radius: var(--r-p);
+      font-size: 0.82rem; font-weight: 700;
+      border: 1.5px solid var(--border); color: var(--muted);
+      background: transparent; cursor: pointer; transition: all var(--t2);
+    }
+    .cp-tab.active { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
+    .cp-tab:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+    .car-pick-panel { display: none; }
+    .car-pick-panel.active { display: flex; flex-direction: column; gap: 10px; }
+    .car-pick-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: var(--r-m);
+      border: 1.5px solid var(--border); cursor: pointer;
+      transition: all var(--t2); background: var(--bg);
+    }
+    .car-pick-item:hover { border-color: var(--gold); background: var(--gold-pale); }
+    .car-pick-item.selected { border-color: var(--gold); background: var(--gold-pale); }
+    .car-pick-item input[type="radio"] { width: 18px; height: 18px; accent-color: var(--gold); flex-shrink: 0; }
+    .car-thumb { width: 80px; height: 45px; object-fit: contain; flex-shrink: 0; }
+    .car-pick-info { flex: 1; }
+    .car-pick-name { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .car-pick-sub { font-size: 0.76rem; color: var(--muted); }
+    .car-pick-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold); flex-shrink: 0; }
+
+    /* Summary sidebar */
+    .booking-sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .sidebar-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-l); overflow: hidden;
+    }
+    .sidebar-card-hd {
+      background: var(--bg2); padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--gold);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sidebar-card-hd svg { width: 14px; height: 14px; fill: var(--gold); }
+    .sidebar-card-body { padding: 20px; }
+
+    /* Price estimate */
+    .price-table { width: 100%; border-collapse: collapse; }
+    .price-table tr { border-bottom: 1px solid var(--border); }
+    .price-table tr:last-child { border-bottom: none; }
+    .price-table td { padding: 10px 0; font-size: 0.85rem; }
+    .price-table td:last-child { text-align: right; font-weight: 600; color: var(--ink); }
+    .price-table .total-row td { font-weight: 700; font-size: 1rem; color: var(--gold); padding-top: 14px; }
+    .price-table .muted { color: var(--muted); }
+
+    /* Why book */
+    .why-book-list { display: flex; flex-direction: column; gap: 12px; }
+    .wb-item { display: flex; align-items: flex-start; gap: 10px; }
+    .wb-icon {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: var(--gold-pale); border: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wb-icon svg { width: 15px; height: 15px; fill: var(--gold); }
+    .wb-text { font-size: 0.82rem; line-height: 1.55; }
+    .wb-text strong { display: block; color: var(--ink); font-weight: 700; margin-bottom: 1px; }
+    .wb-text span { color: var(--muted); }
+
+    /* Call card */
+    .call-card {
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+      border-radius: var(--r-l); padding: 24px; text-align: center;
+    }
+    .call-card svg { width: 36px; height: 36px; fill: rgba(255,255,255,0.9); margin-bottom: 10px; }
+    .call-card p { font-size: 0.82rem; color: rgba(255,255,255,0.8); margin-bottom: 12px; line-height: 1.55; }
+    .call-card a {
+      display: block; background: rgba(255,255,255,0.15); color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.4); border-radius: var(--r-p);
+      padding: 12px 20px; font-weight: 700; font-size: 1rem;
+      transition: background var(--t2), border-color var(--t2);
+    }
+    .call-card a:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.7); }
+
+    /* Form bottom */
+    .bform-submit-wrap { margin-top: 24px; }
+    .bform-submit {
+      width: 100%; padding: 17px; border: none; border-radius: var(--r-p);
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+      color: #fff; font-size: 1.02rem; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer;
+      box-shadow: var(--shadow-g);
+      transition: transform var(--t2), box-shadow var(--t2), filter var(--t2);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .bform-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,149,42,0.45); filter: brightness(1.05); }
+    .bform-submit svg { width: 20px; height: 20px; fill: currentColor; }
+    .bform-note { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    /* Fleet section on booking page */
+    .booking-fleet { background: var(--bg2); }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .booking-layout { grid-template-columns: 1fr; }
+      .booking-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .bform-row { grid-template-columns: 1fr; }
+      .booking-card-header { padding: 24px 20px; }
+      .booking-card-body { padding: 24px 20px; }
+      .booking-steps { display: none; }
+      .booking-sidebar { grid-template-columns: 1fr; }
+      .trip-type-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="tb-group">
+      <div class="tb-item">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        <a href="tel:+919219881996">+91 92198 81996</a>
+      </div>
+      <div class="tb-item">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:info@prayagrajcab.com">info@prayagrajcab.com</a>
+      </div>
+    </div>
+    <div class="tb-group">
+      <div class="tb-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg>
+        Available 24 Hours · 7 Days a Week
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<header>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Prayagraj Cab Home">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+      </div>
+      Prayagraj<em>Cab</em>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="booking.html" class="active" aria-current="page">Book Cab</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li>
+        <a href="#">Packages <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></a>
+        <div class="dropdown">
+          <a href="packages/Airport.html">✈️ Airport Pickup</a>
+          <a href="packages/Local.html">🏛️ Local Sightseeing</a>
+          <a href="packages/varansi.html">🕌 Prayagraj → Varanasi</a>
+          <a href="packages/triangle.html">🔺 Triangle Tour</a>
+          <a href="packages/gaya.html">🙏 Prayagraj → Gaya</a>
+          <a href="packages/ayodhya.html">🛕 Prayagraj → Ayodhya</a>
+          <a href="packages/lucknow.html">🏰 Prayagraj → Lucknow</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Car Rentals <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></a>
+        <div class="dropdown">
+          <a href="Cars/Dzire.html">🚗 Swift Dzire — ₹11/km</a>
+          <a href="Cars/Amaze.html">🚗 Honda Amaze — ₹15/km</a>
+          <a href="Cars/HondaCity.html">🚗 Honda City — ₹20/km</a>
+          <a href="Cars/Crysta.html">🚙 Innova Crysta — ₹17/km</a>
+          <a href="Cars/Innova.html">🚙 Innova — ₹15/km</a>
+          <a href="Cars/Ertiga.html">🚙 Ertiga — ₹14/km</a>
+          <a href="Cars/Urbania.html">🚌 Urbania — ₹30/km</a>
+          <a href="Cars/Traveller.html">🚌 Tempo Traveller — ₹25/km</a>
+        </div>
+      </li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact-us.html">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:14px;flex-shrink:0">
+      <div class="nav-phone">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        <div><a href="tel:+919219881996" style="color:var(--ink)">+91 92198 81996</a><small>24/7 Available</small></div>
+      </div>
+      <a href="booking.html" class="nav-cta" style="display:inline-flex;align-items:center;gap:6px">Book Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-nav" id="mobileNav">
+  <div class="m-section">Main</div>
+  <a href="index.html">Home <span>›</span></a>
+  <a href="about.html">About Us <span>›</span></a>
+  <a href="booking.html">Book a Cab <span>›</span></a>
+  <a href="services.html">Services <span>›</span></a>
+  <div class="m-section">Packages</div>
+  <a href="packages/Airport.html">✈️ Airport Pickup <span>›</span></a>
+  <a href="packages/Local.html">🏛️ Local Sightseeing <span>›</span></a>
+  <a href="packages/varansi.html">🕌 Prayagraj → Varanasi <span>›</span></a>
+  <a href="packages/triangle.html">🔺 Triangle Tour <span>›</span></a>
+  <a href="packages/gaya.html">🙏 → Gaya <span>›</span></a>
+  <a href="packages/ayodhya.html">🛕 → Ayodhya <span>›</span></a>
+  <a href="packages/lucknow.html">🏰 → Lucknow <span>›</span></a>
+  <div class="m-section">Car Rentals</div>
+  <a href="Cars/Dzire.html">Swift Dzire — ₹11/km <span>›</span></a>
+  <a href="Cars/Crysta.html">Innova Crysta — ₹17/km <span>›</span></a>
+  <a href="Cars/Urbania.html">Urbania — ₹30/km <span>›</span></a>
+  <div class="m-section">More</div>
+  <a href="blog.html">Blog <span>›</span></a>
+  <a href="contact-us.html">Contact <span>›</span></a>
+  <a href="booking.html" class="m-book">🚕 Book Your Cab Now</a>
+</nav>
+
+<main>
+
+<!-- ═══ PAGE HERO ═══ -->
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>Book a Cab</span>
+    </nav>
+    <h1>Book Your <em style="color:var(--gold-lt);font-style:italic">Taxi Now</em></h1>
+    <p>Instant cab booking in Prayagraj — pick your vehicle, enter your route &amp; confirm. We'll call you within minutes. Available 24/7.</p>
+  </div>
+</section>
+
+<!-- ═══ MAIN BOOKING SECTION ═══ -->
+<section style="background:var(--bg2); padding:var(--py) 0;">
+  <div class="container">
+    <div class="booking-layout">
+
+      <!-- ── LEFT: BOOKING FORM ── -->
+      <div class="booking-card reveal-l">
+        <div class="booking-card-header">
+          <h2>Book Taxi in Prayagraj</h2>
+          <p>Fill the details below — our team confirms your booking instantly by call or WhatsApp.</p>
+          <div class="booking-steps">
+            <div class="bstep active"><div class="bstep-num">1</div><div class="bstep-lbl">Your Details</div></div>
+            <div class="bstep"><div class="bstep-num">2</div><div class="bstep-lbl">Trip Info</div></div>
+            <div class="bstep"><div class="bstep-num">3</div><div class="bstep-lbl">Choose Car</div></div>
+            <div class="bstep"><div class="bstep-num">4</div><div class="bstep-lbl">Confirm</div></div>
+          </div>
+        </div>
+        <div class="booking-card-body">
+          <form id="bookingForm" novalidate>
+
+            <!-- Trip Type -->
+            <div class="booking-section-title">Trip Type</div>
+            <div class="trip-type-row">
+              <button type="button" class="trip-type-btn active" onclick="selectTripType(this,'One Way')">🔁 One Way</button>
+              <button type="button" class="trip-type-btn" onclick="selectTripType(this,'Round Trip')">🔄 Round Trip</button>
+              <button type="button" class="trip-type-btn" onclick="selectTripType(this,'Local Rental')">🏙️ Local Rental</button>
+              <button type="button" class="trip-type-btn" onclick="selectTripType(this,'Airport')">✈️ Airport</button>
+            </div>
+            <input type="hidden" id="tripType" value="One Way"/>
+
+            <!-- Personal Info -->
+            <div class="booking-section-title" style="margin-top:8px">Your Details</div>
+            <div class="bform-row">
+              <div class="bfg">
+                <label class="bflabel" for="fname">Full Name *</label>
+                <input class="bfinput" id="fname" type="text" placeholder="Enter your name" required autocomplete="name"/>
+              </div>
+              <div class="bfg">
+                <label class="bflabel" for="fphone">Phone Number *</label>
+                <input class="bfinput" id="fphone" type="tel" placeholder="+91 XXXXX XXXXX" required autocomplete="tel"/>
+              </div>
+            </div>
+            <div class="bform-row">
+              <div class="bfg full">
+                <label class="bflabel" for="femail">Email (Optional)</label>
+                <input class="bfinput" id="femail" type="email" placeholder="your@email.com" autocomplete="email"/>
+              </div>
+            </div>
+
+            <!-- Trip Info -->
+            <div class="booking-section-title" style="margin-top:8px">Trip Details</div>
+            <div class="bform-row">
+              <div class="bfg">
+                <label class="bflabel" for="ffrom">Pickup From *</label>
+                <input class="bfinput" id="ffrom" type="text" placeholder="City or full address" required/>
+              </div>
+              <div class="bfg">
+                <label class="bflabel" for="fto">Drop To *</label>
+                <input class="bfinput" id="fto" type="text" placeholder="Destination city or address" required/>
+              </div>
+            </div>
+            <div class="bform-row">
+              <div class="bfg">
+                <label class="bflabel" for="fdate">Pickup Date *</label>
+                <input class="bfinput" id="fdate" type="date" required/>
+              </div>
+              <div class="bfg">
+                <label class="bflabel" for="ftime">Pickup Time *</label>
+                <input class="bfinput" id="ftime" type="time" required/>
+              </div>
+            </div>
+            <div class="bform-row">
+              <div class="bfg">
+                <label class="bflabel" for="fpax">Passengers *</label>
+                <input class="bfinput" id="fpax" type="number" placeholder="Number of travellers" min="1" max="17" required/>
+              </div>
+              <div class="bfg" id="returnDateWrap" style="display:none">
+                <label class="bflabel" for="freturn">Return Date</label>
+                <input class="bfinput" id="freturn" type="date"/>
+              </div>
+              <div class="bfg" id="luggageWrap">
+                <label class="bflabel" for="fluggage">Luggage Bags</label>
+                <select class="bfinput" id="fluggage">
+                  <option value="">Select bags</option>
+                  <option>No luggage</option>
+                  <option>1 bag</option>
+                  <option>2 bags</option>
+                  <option>3+ bags</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Car Selection -->
+            <div class="booking-section-title" style="margin-top:8px">Choose Your Car</div>
+            <div class="car-picker">
+              <div class="car-pick-tabs">
+                <button type="button" class="cp-tab active" onclick="switchCarTab('sedan',this)">Sedan</button>
+                <button type="button" class="cp-tab" onclick="switchCarTab('suv',this)">SUV / MUV</button>
+                <button type="button" class="cp-tab" onclick="switchCarTab('bus',this)">Mini Bus</button>
+              </div>
+
+              <!-- Sedan -->
+              <div class="car-pick-panel active" id="cpanel-sedan">
+                <label class="car-pick-item" onclick="selectCar(this,'Swift Dzire','₹11/km')">
+                  <input type="radio" name="carSelect" value="Swift Dzire"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/DZIRE-160x85.png" alt="Swift Dzire" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Swift Dzire</div>
+                    <div class="car-pick-sub">Sedan · AC · 3 Pax · 2 Bags · Best for city rides</div>
+                  </div>
+                  <div class="car-pick-price">₹11<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+                <label class="car-pick-item" onclick="selectCar(this,'Honda Amaze','₹15/km')">
+                  <input type="radio" name="carSelect" value="Honda Amaze"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/AMAZE-160x85.png" alt="Honda Amaze" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Honda Amaze</div>
+                    <div class="car-pick-sub">Sedan · AC · 3 Pax · 2 Bags · Family comfort</div>
+                  </div>
+                  <div class="car-pick-price">₹15<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+                <label class="car-pick-item" onclick="selectCar(this,'Honda City','₹20/km')">
+                  <input type="radio" name="carSelect" value="Honda City"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/HONDA_CITY-160x85.png" alt="Honda City" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Honda City</div>
+                    <div class="car-pick-sub">Sedan · AC · 3 Pax · 2 Bags · Premium highway</div>
+                  </div>
+                  <div class="car-pick-price">₹20<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+              </div>
+
+              <!-- SUV -->
+              <div class="car-pick-panel" id="cpanel-suv">
+                <label class="car-pick-item" onclick="selectCar(this,'Innova Crysta','₹17/km')">
+                  <input type="radio" name="carSelect" value="Innova Crysta"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/INNOVA_CRYSTA-160x85.png" alt="Innova Crysta" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Innova Crysta</div>
+                    <div class="car-pick-sub">SUV · AC · 6 Pax · Premium interior</div>
+                  </div>
+                  <div class="car-pick-price">₹17<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+                <label class="car-pick-item" onclick="selectCar(this,'Maruti Ertiga','₹14/km')">
+                  <input type="radio" name="carSelect" value="Maruti Ertiga"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/ERTIGA-160x85.png" alt="Maruti Ertiga" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Maruti Ertiga</div>
+                    <div class="car-pick-sub">MUV · AC · 6 Pax · Budget family SUV</div>
+                  </div>
+                  <div class="car-pick-price">₹14<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+                <label class="car-pick-item" onclick="selectCar(this,'Toyota Innova','₹15/km')">
+                  <input type="radio" name="carSelect" value="Toyota Innova"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/INNOVA-160x85.png" alt="Toyota Innova" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Toyota Innova</div>
+                    <div class="car-pick-sub">SUV · AC · 6 Pax · Best for long trips</div>
+                  </div>
+                  <div class="car-pick-price">₹15<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+              </div>
+
+              <!-- Bus -->
+              <div class="car-pick-panel" id="cpanel-bus">
+                <label class="car-pick-item" onclick="selectCar(this,'Force Urbania','₹30/km')">
+                  <input type="radio" name="carSelect" value="Force Urbania"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/URBANIA-160x85.png" alt="Force Urbania" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Force Urbania</div>
+                    <div class="car-pick-sub">Mini Bus · AC · 13 Pax · Luxury group travel</div>
+                  </div>
+                  <div class="car-pick-price">₹30<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+                <label class="car-pick-item" onclick="selectCar(this,'Tempo Traveller','₹25/km')">
+                  <input type="radio" name="carSelect" value="Tempo Traveller"/>
+                  <img class="car-thumb" src="https://prayagrajcab.com/assets/images/TRAVELER-160x85.png" alt="Tempo Traveller" loading="lazy"/>
+                  <div class="car-pick-info">
+                    <div class="car-pick-name">Tempo Traveller</div>
+                    <div class="car-pick-sub">Mini Bus · AC · 9–17 Pax · Pilgrimage groups</div>
+                  </div>
+                  <div class="car-pick-price">₹25<span style="font-size:.7rem;font-family:sans-serif">/km</span></div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Special Requests -->
+            <div class="bfg" style="margin-bottom:20px">
+              <label class="bflabel" for="fnotes">Special Requests (Optional)</label>
+              <textarea class="bfinput" id="fnotes" rows="3" placeholder="E.g. child seat, multiple stops, early morning pickup..." style="resize:vertical"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="bform-submit-wrap">
+              <button type="submit" class="bform-submit">
+                <svg viewBox="0 0 24 24"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+                Confirm My Booking
+              </button>
+              <p class="bform-note">✅ No advance payment needed · We'll confirm by call within 5 minutes · Free cancellation</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ── RIGHT: SIDEBAR ── -->
+      <div class="booking-sidebar">
+
+        <!-- Fare estimate -->
+        <div class="sidebar-card reveal-r">
+          <div class="sidebar-card-hd">
+            <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            Fare Estimates (Per Cab)
+          </div>
+          <div class="sidebar-card-body">
+            <table class="price-table">
+              <tr>
+                <td class="muted">Prayagraj Local (Full Day)</td>
+                <td>₹4,000 – ₹8,000</td>
+              </tr>
+              <tr>
+                <td class="muted">→ Varanasi (265 km)</td>
+                <td>₹3,500 – ₹12,000</td>
+              </tr>
+              <tr>
+                <td class="muted">→ Ayodhya (340 km)</td>
+                <td>₹7,500 – ₹15,000</td>
+              </tr>
+              <tr>
+                <td class="muted">→ Lucknow (406 km)</td>
+                <td>₹8,000 – ₹17,000</td>
+              </tr>
+              <tr>
+                <td class="muted">→ Gaya (730 km)</td>
+                <td>₹13,500 – ₹32,000</td>
+              </tr>
+              <tr>
+                <td class="muted">Airport Pickup / Drop</td>
+                <td>₹800 – ₹2,500</td>
+              </tr>
+            </table>
+            <p style="font-size:.73rem;color:var(--muted);margin-top:12px;line-height:1.55">* Prices vary by vehicle type. Final fare confirmed before booking. No hidden charges.</p>
+          </div>
+        </div>
+
+        <!-- Why book with us -->
+        <div class="sidebar-card reveal-r" style="transition-delay:.1s">
+          <div class="sidebar-card-hd">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            Why Book With Us
+          </div>
+          <div class="sidebar-card-body">
+            <div class="why-book-list">
+              <div class="wb-item">
+                <div class="wb-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+                <div class="wb-text"><strong>GPS-Tracked Rides</strong><span>Real-time location tracking for every journey</span></div>
+              </div>
+              <div class="wb-item">
+                <div class="wb-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+                <div class="wb-text"><strong>Verified Safe Drivers</strong><span>Background-checked, licensed professionals</span></div>
+              </div>
+              <div class="wb-item">
+                <div class="wb-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+                <div class="wb-text"><strong>No Hidden Charges</strong><span>Transparent fare — pay exactly what's quoted</span></div>
+              </div>
+              <div class="wb-item">
+                <div class="wb-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+                <div class="wb-text"><strong>Free Cancellation</strong><span>Cancel up to 2 hrs before pickup at no cost</span></div>
+              </div>
+              <div class="wb-item">
+                <div class="wb-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg></div>
+                <div class="wb-text"><strong>24/7 Availability</strong><span>Available around the clock, every day of the year</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Call card -->
+        <div class="call-card reveal-r" style="transition-delay:.2s">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          <p>Prefer to book by phone? Call us directly — we confirm your Prayagraj cab in under 2 minutes!</p>
+          <a href="tel:+919219881996">📞 +91 92198 81996</a>
+        </div>
+
+        <!-- WhatsApp card -->
+        <div class="sidebar-card reveal-r" style="transition-delay:.3s">
+          <div class="sidebar-card-body" style="text-align:center;padding:24px">
+            <div style="font-size:2.2rem;margin-bottom:10px">💬</div>
+            <h4 style="color:var(--ink);margin-bottom:8px;font-size:1rem">Book via WhatsApp</h4>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:16px">Send us your trip details on WhatsApp and we'll confirm your cab within minutes.</p>
+            <a href="https://wa.me/919219881996?text=Hi!%20I%20want%20to%20book%20a%20cab%20from%20Prayagraj." target="_blank" rel="noopener" class="btn btn-outline-gold" style="width:100%;justify-content:center;background:#25D366;color:#fff;border-color:#25D366">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+    </div><!-- /booking-layout -->
+  </div>
+</section>
+
+<!-- ═══ FULL FLEET SECTION ═══ -->
+<section class="booking-fleet" id="fleet">
+  <div class="container">
+    <div class="tc reveal">
+      <div class="label">Our Fleet</div>
+      <h2 class="section-title">Choose Your <em>Perfect Car</em></h2>
+      <div class="divider"></div>
+      <p class="sub">All vehicles are AC, GPS-tracked &amp; driven by verified professional drivers. Select and book above.</p>
+    </div>
+    <div style="margin-top:40px">
+      <div class="fleet-tabs" style="justify-content:center;margin-bottom:36px">
+        <button class="ftab active" data-tab="sedan">Sedan</button>
+        <button class="ftab" data-tab="suv">SUV / MUV</button>
+        <button class="ftab" data-tab="bus">Mini Bus</button>
+      </div>
+
+      <!-- Sedan Panel -->
+      <div class="fleet-panel active" id="panel-sedan">
+        <article class="car-card reveal">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/DZIRE_487x334.png" alt="Swift Dzire taxi Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">Sedan</span></div>
+            <h3 class="car-name">Swift Dzire</h3>
+            <div class="car-price">₹11 <small>/ km onwards</small></div>
+            <p class="car-desc">Budget-friendly &amp; fuel-efficient. The ultimate compact sedan for city transfers and short trips across Prayagraj with minimal luggage.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">3 Passengers</div><div class="spec">2 Bags</div></div>
+            <a href="Cars/Dzire.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+        <article class="car-card reveal" style="transition-delay:.1s">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/AMAZE_487x334.png" alt="Honda Amaze cab Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">Sedan</span></div>
+            <h3 class="car-name">Honda Amaze</h3>
+            <div class="car-price">₹15 <small>/ km onwards</small></div>
+            <p class="car-desc">Modern and comfortable with extra boot space. Perfect for small families on inter-city trips and local Prayagraj sightseeing tours.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">3 Passengers</div><div class="spec">2 Bags</div></div>
+            <a href="Cars/Amaze.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+        <article class="car-card reveal" style="transition-delay:.2s">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/HONDA-CITY_487x334.png" alt="Honda City taxi Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">Sedan</span></div>
+            <h3 class="car-name">Honda City</h3>
+            <div class="car-price">₹20 <small>/ km onwards</small></div>
+            <p class="car-desc">Elegant &amp; refined. The preferred choice for executives and long highway drives between Prayagraj and major North Indian cities.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">3 Passengers</div><div class="spec">2 Bags</div></div>
+            <a href="Cars/HondaCity.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUV Panel -->
+      <div class="fleet-panel" id="panel-suv">
+        <article class="car-card reveal">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/INOVA_CRYSTA-487x334.png" alt="Innova Crysta cab Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">SUV Premium</span></div>
+            <h3 class="car-name">Innova Crysta</h3>
+            <div class="car-price">₹17 <small>/ km onwards</small></div>
+            <p class="car-desc">Premium interiors &amp; a smoother ride — the best SUV for business travellers and families wanting superior comfort on outstation journeys.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">6 Passengers</div><div class="spec">Large Luggage</div></div>
+            <a href="Cars/Crysta.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+        <article class="car-card reveal" style="transition-delay:.1s">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/ERTIGA_487x334 .png" alt="Maruti Ertiga cab Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">MUV</span></div>
+            <h3 class="car-name">Maruti Ertiga</h3>
+            <div class="car-price">₹14 <small>/ km onwards</small></div>
+            <p class="car-desc">Smart &amp; economical 7-seater. Cost-effective for family outings, local Prayagraj sightseeing, and short outstation trips.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">6 Passengers</div><div class="spec">2 Bags</div></div>
+            <a href="Cars/Ertiga.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+        <article class="car-card reveal" style="transition-delay:.2s">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/INNOVA-OLD_487x334.png" alt="Toyota Innova taxi Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">SUV</span></div>
+            <h3 class="car-name">Toyota Innova</h3>
+            <div class="car-price">₹15 <small>/ km onwards</small></div>
+            <p class="car-desc">The industry standard for group comfort. Robust suspension &amp; ample legroom — ideal for multi-day pilgrimage tours from Prayagraj.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">6 Passengers</div><div class="spec">Large Luggage</div></div>
+            <a href="Cars/Innova.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bus Panel -->
+      <div class="fleet-panel" id="panel-bus">
+        <article class="car-card reveal">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/Urbania_487x334.png" alt="Force Urbania group bus Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">Luxury Mini Bus</span></div>
+            <h3 class="car-name">Force Urbania</h3>
+            <div class="car-price">₹30 <small>/ km onwards</small></div>
+            <p class="car-desc">Plush reclining seats &amp; personalized AC vents. Premium group travel for pilgrimages &amp; corporate outings from Prayagraj.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">13 Passengers</div><div class="spec">Large Luggage</div></div>
+            <a href="Cars/Urbania.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+        <article class="car-card reveal" style="transition-delay:.1s">
+          <div class="car-img-box"><img src="https://prayagrajcab.com/assets/images/Traveller_487x334.png" alt="Tempo Traveller group cab Prayagraj" loading="lazy"/></div>
+          <div class="car-body">
+            <div class="car-type"><span class="badge badge-gold">Mini Bus</span></div>
+            <h3 class="car-name">Tempo Traveller</h3>
+            <div class="car-price">₹25 <small>/ km onwards</small></div>
+            <p class="car-desc">Best for groups of 9–17. Spacious interiors &amp; dedicated luggage space — the go-to for group pilgrimages and multi-city tours from Prayagraj.</p>
+            <div class="car-specs"><div class="spec">AC</div><div class="spec">9–17 Passengers</div><div class="spec">Extra Luggage</div></div>
+            <a href="Cars/Traveller.html" class="car-cta">View Details &amp; Book →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="white"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>Prayagraj<em style="color:var(--gold-lt)">Cab</em></a>
+        <p>Your trusted partner for safe, comfortable &amp; reliable cab services in Prayagraj. Airport transfers, outstation cabs, and local sightseeing — available 24/7.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="services.html">Luxury Taxi Service</a></li>
+          <li><a href="packages/Airport.html">Airport Cab Pickup</a></li>
+          <li><a href="packages/Local.html">Local Sightseeing</a></li>
+          <li><a href="services.html">Outstation Cabs</a></li>
+          <li><a href="services.html">Group Travel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="booking.html">Book a Cab</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact-us.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="fc-row"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><a href="tel:+919219881996">+91 92198 81996</a></div>
+        <div class="fc-row"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:info@prayagrajcab.com">info@prayagrajcab.com</a></div>
+        <div class="fc-row"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg><span>Available 24 Hours · 7 Days</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <a href="index.html">Prayagraj Cab</a>. Instant cab booking in Prayagraj. All Rights Reserved.</span>
+      <span>Best taxi booking in Allahabad &amp; Prayagraj</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919219881996?text=Hi!%20I%20want%20to%20book%20a%20cab%20from%20Prayagraj." class="wa-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="script.js" defer></script>
+<script>
+  /* ── Booking page specific JS ── */
+
+  /* Trip type selector */
+  function selectTripType(btn, type) {
+    document.querySelectorAll('.trip-type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tripType').value = type;
+    const rw = document.getElementById('returnDateWrap');
+    rw.style.display = (type === 'Round Trip') ? 'flex' : 'none';
+  }
+
+  /* Car tab switcher on picker */
+  function switchCarTab(id, btn) {
+    document.querySelectorAll('.cp-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.car-pick-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cpanel-' + id).classList.add('active');
+  }
+
+  /* Car selection highlight */
+  function selectCar(label, name, price) {
+    document.querySelectorAll('.car-pick-item').forEach(i => i.classList.remove('selected'));
+    label.classList.add('selected');
+  }
+
+  /* Set min date on date inputs */
+  window.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('fdate').min = today;
+    const ret = document.getElementById('freturn');
+    if (ret) ret.min = today;
+  });
+
+  /* Booking form submit */
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.bform-submit');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg> Processing...';
+    setTimeout(() => {
+      btn.innerHTML = '✅ Booking Confirmed! We\'ll call you within 5 minutes.';
+      btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+      window.scrollTo({ top: document.querySelector('.booking-card').offsetTop - 100, behavior: 'smooth' });
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+        btn.disabled = false;
+        this.reset();
+        document.querySelectorAll('.trip-type-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+        document.querySelectorAll('.car-pick-item').forEach(i => i.classList.remove('selected'));
+      }, 5000);
+    }, 1500);
+  });
+</script>
+</body>
+</html>

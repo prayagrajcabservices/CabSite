@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cab Services in Prayagraj | Airport, Outstation, Local & Luxury Taxi | Prayagraj Cab</title>
+  <meta name="description" content="Explore all taxi services offered by Prayagraj Cab — airport transfers, local sightseeing, outstation cabs, luxury taxi, home pickup, and group travel. Lowest fares, 24/7 available."/>
+  <meta name="keywords" content="cab services Prayagraj, taxi services Allahabad, airport taxi Prayagraj, outstation cab service Prayagraj, local sightseeing cab Prayagraj, luxury taxi Prayagraj, home pickup taxi Prayagraj, group travel cab Prayagraj, Prayagraj to Varanasi cab, pilgrimage cab service, 24/7 taxi Prayagraj, AC cab service Prayagraj, Kumbh Mela taxi service, Sangam cab service"/>
+  <link rel="canonical" href="https://prayagrajcab.com/services.html"/>
+  <meta property="og:title" content="Cab Services in Prayagraj | Prayagraj Cab"/>
+  <meta property="og:description" content="Airport transfers, local sightseeing, outstation cabs, luxury taxi and group travel in Prayagraj. GPS-tracked, 24/7, lowest fares."/>
+  <meta property="og:url" content="https://prayagrajcab.com/services.html"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Prayagraj Cab Services","provider":{"@type":"TaxiService","name":"Prayagraj Cab","telephone":"+91-9219881996"},"areaServed":"Prayagraj, Uttar Pradesh","description":"Airport transfers, local sightseeing, outstation trips and group travel in Prayagraj."}</script>
+  <link rel="icon" type="image/png" href="assets/images/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Services hero band ── */
+    .svc-hero-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--bg-darker);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .shc {
+      padding: 28px 24px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 14px;
+      transition: background var(--t2);
+    }
+    .shc:last-child { border-right: none; }
+    .shc:hover { background: rgba(201,149,42,0.06); }
+    .shc-icon { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; background: rgba(201,149,42,0.12); border: 1px solid rgba(201,149,42,0.2); display: flex; align-items: center; justify-content: center; }
+    .shc-icon svg { width: 22px; height: 22px; fill: var(--gold); }
+    .shc strong { display: block; font-size: .88rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .shc small { font-size: .72rem; color: rgba(255,255,255,0.4); }
+
+    /* ── Main services ── */
+    .main-services { background: var(--bg); }
+    .svc-big-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+    .svc-big-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-xl); overflow: hidden;
+      transition: transform var(--t2), box-shadow var(--t2), border-color var(--t2);
+      display: flex; flex-direction: column;
+    }
+    .svc-big-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-l); border-color: var(--border-gold); }
+    .svc-big-img { height: 220px; overflow: hidden; position: relative; }
+    .svc-big-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .svc-big-card:hover .svc-big-img img { transform: scale(1.06); }
+    .svc-big-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(29,33,53,.75) 0%, transparent 60%); }
+    .svc-img-tag { position: absolute; top: 14px; left: 14px; }
+    .svc-big-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+    .svc-big-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--gold-pale); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; flex-shrink: 0; }
+    .svc-big-icon svg { width: 27px; height: 27px; fill: var(--gold); }
+    .svc-big-title { font-size: 1.3rem; margin-bottom: 10px; }
+    .svc-big-desc { font-size: .87rem; color: var(--muted); line-height: 1.75; flex: 1; margin-bottom: 18px; }
+    .svc-features { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+    .svc-feat { display: flex; align-items: center; gap: 8px; font-size: .81rem; color: var(--body); }
+    .svc-feat::before { content: '✔'; color: var(--gold); font-size: .72rem; flex-shrink: 0; }
+
+    /* ── Process section ── */
+    .process-section { background: var(--bg-dark); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; position: relative; }
+    .process-steps::before {
+      content: ''; position: absolute; top: 32px; left: 12%; right: 12%; height: 2px;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-lt));
+      opacity: .35;
+    }
+    .pstep { text-align: center; position: relative; }
+    .pstep-num {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 20px;
+      background: rgba(201,149,42,0.12); border: 2px solid rgba(201,149,42,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold);
+      transition: background var(--t2), border-color var(--t2);
+      position: relative; z-index: 1; background: var(--bg-dark);
+    }
+    .pstep:hover .pstep-num { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .pstep h3 { font-size: 1rem; color: #fff; margin-bottom: 8px; }
+    .pstep p { font-size: .81rem; color: rgba(255,255,255,.42); line-height: 1.65; }
+
+    /* ── Packages grid ── */
+    .services-pkgs { background: var(--bg2); }
+
+    /* ── Places ── */
+    .services-places { background: var(--bg); }
+
+    /* ── Why us strip ── */
+    .why-strip {
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold), var(--gold-lt));
+      padding: 48px 0;
+    }
+    .why-strip-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .ws-item { text-align: center; }
+    .ws-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: #fff; line-height: 1; margin-bottom: 4px; }
+    .ws-lbl { font-size: .82rem; color: rgba(255,255,255,.8); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── CTA ── */
+    .svc-cta { background: var(--bg-dark); padding: 80px 0; text-align: center; }
+    .svc-cta h2 { color: #fff; margin-bottom: 14px; }
+    .svc-cta p { color: rgba(255,255,255,.5); font-size: 1rem; max-width: 480px; margin: 0 auto 32px; line-height: 1.75; }
+    .svc-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .svc-hero-cards { grid-template-columns: 1fr 1fr; }
+      .shc:nth-child(2) { border-right: none; }
+      .shc:nth-child(3), .shc:nth-child(4) { border-top: 1px solid rgba(255,255,255,.06); }
+      .svc-big-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .why-strip-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .svc-hero-cards { grid-template-columns: 1fr; }
+      .shc { border-right: none !important; border-top: 1px solid rgba(255,255,255,.06); }
+      .shc:first-child { border-top: none; }
+      .process-steps { grid-template-columns: 1fr; }
+      .why-strip-inner { grid-template-columns: 1fr 1fr; }
+      .svc-cta-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar"><div class="container topbar-inner">
+  <div class="tb-group">
+    <div class="tb-item"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><a href="tel:+919219881996">+91 92198 81996</a></div>
+    <div class="tb-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:info@prayagrajcab.com">info@prayagrajcab.com</a></div>
+  </div>
+  <div class="tb-group"><div class="tb-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg>Available 24 Hours · 7 Days a Week</div></div>
+</div></div>
+
+<!-- NAVBAR -->
+<header><nav class="navbar"><div class="container nav-inner">
+  <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>Prayagraj<em>Cab</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="booking.html">Book Cab</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="#">Packages <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></a>
+      <div class="dropdown">
+        <a href="packages/Airport.html">✈️ Airport Pickup</a><a href="packages/Local.html">🏛️ Local Sightseeing</a>
+        <a href="packages/varansi.html">🕌 Prayagraj → Varanasi</a><a href="packages/triangle.html">🔺 Triangle Tour</a>
+        <a href="packages/gaya.html">🙏 Prayagraj → Gaya</a><a href="packages/ayodhya.html">🛕 → Ayodhya</a><a href="packages/lucknow.html">🏰 → Lucknow</a>
+      </div></li>
+    <li><a href="#">Car Rentals <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></a>
+      <div class="dropdown">
+        <a href="Cars/Dzire.html">🚗 Swift Dzire — ₹11/km</a><a href="Cars/Amaze.html">🚗 Honda Amaze — ₹15/km</a>
+        <a href="Cars/HondaCity.html">🚗 Honda City — ₹20/km</a><a href="Cars/Crysta.html">🚙 Innova Crysta — ₹17/km</a>
+        <a href="Cars/Innova.html">🚙 Innova — ₹15/km</a><a href="Cars/Ertiga.html">🚙 Ertiga — ₹14/km</a>
+        <a href="Cars/Urbania.html">🚌 Urbania — ₹30/km</a><a href="Cars/Traveller.html">🚌 Tempo Traveller — ₹25/km</a>
+      </div></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:14px;flex-shrink:0">
+    <div class="nav-phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><div><a href="tel:+919219881996" style="color:var(--ink)">+91 92198 81996</a><small>24/7 Available</small></div></div>
+    <a href="booking.html" class="nav-cta" style="display:inline-flex;align-items:center;gap:6px">Book Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</div></nav></header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <div class="m-section">Main</div>
+  <a href="index.html">Home <span>›</span></a><a href="about.html">About Us <span>›</span></a>
+  <a href="booking.html">Book a Cab <span>›</span></a><a href="services.html">Services <span>›</span></a>
+  <div class="m-section">Packages</div>
+  <a href="packages/Airport.html">✈️ Airport Pickup <span>›</span></a><a href="packages/Local.html">🏛️ Local Sightseeing <span>›</span></a>
+  <a href="packages/varansi.html">🕌 → Varanasi <span>›</span></a><a href="packages/triangle.html">🔺 Triangle Tour <span>›</span></a>
+  <a href="packages/ayodhya.html">🛕 → Ayodhya <span>›</span></a><a href="packages/lucknow.html">🏰 → Lucknow <span>›</span></a>
+  <div class="m-section">More</div>
+  <a href="blog.html">Blog <span>›</span></a><a href="contact-us.html">Contact <span>›</span></a>
+  <a href="booking.html" class="m-book">🚕 Book Your Cab Now</a>
+</nav>
+
+<main>
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Services</span></nav>
+    <h1>Our Taxi <em style="color:var(--gold-lt);font-style:italic">Services</em></h1>
+    <p>From airport pickups to pilgrimage tours — comprehensive cab services across Prayagraj &amp; beyond. GPS-tracked, professional drivers, 24/7 available.</p>
+  </div>
+</section>
+
+<!-- QUICK ICONS BAR -->
+<div class="svc-hero-cards">
+  <div class="shc"><div class="shc-icon"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div><div><strong>Airport Transfers</strong><small>IXD · VNS · LKO</small></div></div>
+  <div class="shc"><div class="shc-icon"><svg viewBox="0 0 24 24"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div><div><strong>Outstation Cabs</strong><small>Varanasi · Ayodhya · Lucknow</small></div></div>
+  <div class="shc"><div class="shc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><div><strong>Local Sightseeing</strong><small>Sangam · Fort · Anand Bhavan</small></div></div>
+  <div class="shc"><div class="shc-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div><div><strong>Group &amp; Pilgrimages</strong><small>Up to 17 passengers</small></div></div>
+</div>
+
+<!-- MAIN SERVICES -->
+<section class="main-services">
+  <div class="container">
+    <div class="tc reveal"><div class="label">What We Offer</div><h2 class="section-title">Complete Cab <em>Services</em> in Prayagraj</h2><div class="divider"></div><p class="sub">Every service is designed for your safety, comfort, and peace of mind — at prices that won't break your travel budget.</p></div>
+    <div class="svc-big-grid">
+
+      <!-- Airport -->
+      <div class="svc-big-card reveal">
+        <div class="svc-big-img">
+          <img src="https://prayagrajcab.com/assets/images/LocalSightseen.webp" alt="Prayagraj airport cab transfer service" loading="lazy"/>
+          <div class="svc-big-img-overlay"></div>
+          <div class="svc-img-tag"><span class="badge badge-dark">Most Booked</span></div>
+        </div>
+        <div class="svc-big-body">
+          <div class="svc-big-icon"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+          <h3 class="svc-big-title">Airport Transportation</h3>
+          <p class="svc-big-desc">Seamless, reliable, and timely transfers to and from major regional airports. We track your flight — if it's delayed, we adjust. Never miss a pickup, never miss a flight.</p>
+          <div class="svc-features">
+            <div class="svc-feat">Prayagraj Airport (IXD) — available 24/7</div>
+            <div class="svc-feat">Varanasi Airport (VNS) pickup &amp; drop</div>
+            <div class="svc-feat">Lucknow Airport (LKO) transfers</div>
+            <div class="svc-feat">Meet &amp; greet with name board on request</div>
+            <div class="svc-feat">Free wait up to 30 min after landing</div>
+          </div>
+          <a href="packages/Airport.html" class="btn btn-gold btn-sm">Book Airport Cab →</a>
+        </div>
+      </div>
+
+      <!-- Luxury -->
+      <div class="svc-big-card reveal" style="transition-delay:.1s">
+        <div class="svc-big-img">
+          <img src="https://prayagrajcab.com/assets/images/Triangle_tour.webp" alt="Luxury taxi service Prayagraj" loading="lazy"/>
+          <div class="svc-big-img-overlay"></div>
+          <div class="svc-img-tag"><span class="badge badge-dark">Premium</span></div>
+        </div>
+        <div class="svc-big-body">
+          <div class="svc-big-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <h3 class="svc-big-title">Luxury Taxi Service</h3>
+          <p class="svc-big-desc">Upgrade your travel experience with our premium fleet. Innova Crysta and Honda City with spacious seating, superior amenities, and professional uniformed chauffeurs.</p>
+          <div class="svc-features">
+            <div class="svc-feat">Innova Crysta &amp; Honda City available</div>
+            <div class="svc-feat">Professional uniformed drivers</div>
+            <div class="svc-feat">Ideal for corporate &amp; executive travel</div>
+            <div class="svc-feat">Premium interiors, AC throughout</div>
+            <div class="svc-feat">Long highway &amp; outstation comfort</div>
+          </div>
+          <a href="booking.html" class="btn btn-gold btn-sm">Book Luxury Cab →</a>
+        </div>
+      </div>
+
+      <!-- Local Sightseeing -->
+      <div class="svc-big-card reveal" style="transition-delay:.2s">
+        <div class="svc-big-img">
+          <img src="https://prayagrajcab.com/assets/images/Triveni_Sangam.webp" alt="Local sightseeing cab Prayagraj Sangam tour" loading="lazy"/>
+          <div class="svc-big-img-overlay"></div>
+          <div class="svc-img-tag"><span class="badge badge-dark">Popular</span></div>
+        </div>
+        <div class="svc-big-body">
+          <div class="svc-big-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <h3 class="svc-big-title">Local Sightseeing Tours</h3>
+          <p class="svc-big-desc">Explore Prayagraj's rich heritage in a single day with an expert local driver who knows every landmark, ghat, and hidden gem in the city of Sangam.</p>
+          <div class="svc-features">
+            <div class="svc-feat">Triveni Sangam &amp; boat ride drop-off</div>
+            <div class="svc-feat">Allahabad Fort, Anand Bhavan &amp; more</div>
+            <div class="svc-feat">Khusro Bagh, Lete Hanuman Ji</div>
+            <div class="svc-feat">Full-day cab (10 hrs / 80 km included)</div>
+            <div class="svc-feat">₹4,000 – ₹8,000 per cab</div>
+          </div>
+          <a href="packages/Local.html" class="btn btn-gold btn-sm">Book City Tour →</a>
+        </div>
+      </div>
+
+      <!-- Outstation -->
+      <div class="svc-big-card reveal" style="transition-delay:.3s">
+        <div class="svc-big-img">
+          <img src="https://prayagrajcab.com/assets/images/PrayagrajToVaransi.webp" alt="Outstation cab Prayagraj to Varanasi Ayodhya" loading="lazy"/>
+          <div class="svc-big-img-overlay"></div>
+          <div class="svc-img-tag"><span class="badge badge-dark">Best Value</span></div>
+        </div>
+        <div class="svc-big-body">
+          <div class="svc-big-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+          <h3 class="svc-big-title">Outstation Cab Service</h3>
+          <p class="svc-big-desc">Comfortable AC cabs from Prayagraj to all major North Indian cities and pilgrimage destinations. One-way or round trips with experienced highway drivers.</p>
+          <div class="svc-features">
+            <div class="svc-feat">Prayagraj → Varanasi (265 km · ₹3,500+)</div>
+            <div class="svc-feat">Prayagraj → Ayodhya (340 km · ₹7,500+)</div>
+            <div class="svc-feat">Prayagraj → Lucknow (406 km · ₹8,000+)</div>
+            <div class="svc-feat">Prayagraj → Gaya (730 km · ₹13,500+)</div>
+            <div class="svc-feat">One-way &amp; round trip options</div>
+          </div>
+          <a href="booking.html" class="btn btn-gold btn-sm">Book Outstation →</a>
+        </div>
+      </div>
+
+      <!-- Home Pickup -->
+      <div class="svc-big-card reveal">
+        <div class="svc-big-img">
+          <img src="https://prayagrajcab.com/assets/images/Lucknow.webp" alt="Home pickup taxi service Prayagraj" loading="lazy"/>
+          <div class="svc-big-img-overlay"></div>
+        </div>
+        <div class="svc-big-body">
+          <div class="svc-big-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+          <h3 class="svc-big-title">Home Pickup Service</h3>
+          <p class="svc-big-desc">Start your journey from your doorstep. Prompt, reliable pickup from your home, hotel, railway station, or any location within Prayagraj — day or night, any hour.</p>
+          <div class="svc-features">
+            <div class="svc-feat">Pickup from home, hotel &amp; railway station</div>
+            <div class="svc-feat">Available at 3 AM, 5 AM, any hour</div>
+            <div class="svc-feat">No extra charges for early morning pickup</div>
+            <div class="svc-feat">Driver arrives 5–10 min before scheduled time</div>
+          </div>
+          <a href="booking.html" class="btn btn-gold btn-sm">Book Pickup →</a>
+        </div>
+      </div>
+
+      <!-- Group Travel -->
+      <div class="svc-big-card reveal" style="transition-delay:.1s">
+        <div class="svc-big-img">
+          <img src="https://prayagrajcab.com/assets/images/gaya.webp" alt="Group travel cab Prayagraj Tempo Traveller" loading="lazy"/>
+          <div class="svc-big-img-overlay"></div>
+          <div class="svc-img-tag"><span class="badge badge-dark">Up to 17 Pax</span></div>
+        </div>
+        <div class="svc-big-body">
+          <div class="svc-big-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <h3 class="svc-big-title">Group &amp; Pilgrimage Travel</h3>
+          <p class="svc-big-desc">Travelling with a group? Our Tempo Traveller and Force Urbania handle 9–17 passengers comfortably. Perfect for pilgrimages, corporate outings, and family tours.</p>
+          <div class="svc-features">
+            <div class="svc-feat">Tempo Traveller — 9 to 17 passengers</div>
+            <div class="svc-feat">Force Urbania — 13 passengers, luxury</div>
+            <div class="svc-feat">Dedicated luggage space included</div>
+            <div class="svc-feat">Ideal for Kumbh Mela, pilgrimages</div>
+            <div class="svc-feat">From ₹25/km onwards</div>
+          </div>
+          <a href="booking.html" class="btn btn-gold btn-sm">Book Group Cab →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process-section">
+  <div class="container">
+    <div class="tc reveal"><div class="label" style="color:var(--gold-lt)">How It Works</div><h2 class="section-title" style="color:#fff">Book Your Cab in <em style="color:var(--gold-lt)">4 Simple Steps</em></h2><div class="divider" style="background:linear-gradient(90deg,var(--gold),var(--gold-lt));margin:16px auto"></div><p class="sub" style="color:rgba(255,255,255,.45)">From booking to drop — the entire process is smooth, transparent, and hassle-free.</p></div>
+    <div class="process-steps">
+      <div class="pstep reveal"><div class="pstep-num">1</div><h3>Choose Your Ride</h3><p>Select your trip type, route, and the vehicle that fits your needs and budget from our full fleet.</p></div>
+      <div class="pstep reveal" style="transition-delay:.1s"><div class="pstep-num">2</div><h3>Fill Your Details</h3><p>Enter your name, phone, pickup location, date &amp; time. Takes less than 60 seconds.</p></div>
+      <div class="pstep reveal" style="transition-delay:.2s"><div class="pstep-num">3</div><h3>We Confirm by Call</h3><p>Our team calls you within 5 minutes to confirm your booking and driver details. No app needed.</p></div>
+      <div class="pstep reveal" style="transition-delay:.3s"><div class="pstep-num">4</div><h3>Enjoy Your Journey</h3><p>Your driver arrives on time. Track live on GPS. Pay on arrival — no advance, no hidden charges.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY STRIP -->
+<div class="why-strip">
+  <div class="container">
+    <div class="why-strip-inner">
+      <div class="ws-item reveal"><div class="ws-num">5000+</div><div class="ws-lbl">Happy Customers</div></div>
+      <div class="ws-item reveal" style="transition-delay:.1s"><div class="ws-num">8+</div><div class="ws-lbl">Car Models</div></div>
+      <div class="ws-item reveal" style="transition-delay:.2s"><div class="ws-num">24/7</div><div class="ws-lbl">Availability</div></div>
+      <div class="ws-item reveal" style="transition-delay:.3s"><div class="ws-num">₹0</div><div class="ws-lbl">Hidden Charges</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section class="services-pkgs">
+  <div class="container">
+    <div class="tc reveal"><div class="label">Tour Packages</div><h2 class="section-title">Best Packages <em>From Prayagraj</em></h2><div class="divider"></div><p class="sub">Pre-planned routes covering all major pilgrimage and tourist destinations from Prayagraj.</p></div>
+    <div class="pkg-grid">
+      <article class="pkg-card reveal"><div class="pkg-img"><img src="https://prayagrajcab.com/assets/images/LocalSightseen.webp" alt="Prayagraj local sightseeing" loading="lazy"/><div class="pkg-overlay"></div><div class="pkg-dist">1 Day · Local</div></div><div class="pkg-body"><h3 class="pkg-name">Prayagraj Local Sightseeing</h3><p class="pkg-desc">Sangam, Anand Bhavan, Khusro Bagh, All Saints Cathedral &amp; more in one perfect day.</p><div class="pkg-foot"><div class="pkg-price">₹4,000 – ₹8,000<small>per cab</small></div><a href="packages/Local.html" class="btn btn-gold btn-sm">Book</a></div></div></article>
+      <article class="pkg-card reveal" style="transition-delay:.07s"><div class="pkg-img"><img src="https://prayagrajcab.com/assets/images/PrayagrajToVaransi.webp" alt="Prayagraj to Varanasi cab" loading="lazy"/><div class="pkg-overlay"></div><div class="pkg-dist">265 km · ~3 hrs</div></div><div class="pkg-body"><h3 class="pkg-name">Prayagraj → Varanasi</h3><p class="pkg-desc">Kashi Vishwanath, Dashashwamedh Ghat &amp; sacred Ganga Aarti at sunset.</p><div class="pkg-foot"><div class="pkg-price">₹3,500 – ₹12,000<small>drop or round trip</small></div><a href="packages/varansi.html" class="btn btn-gold btn-sm">Book</a></div></div></article>
+      <article class="pkg-card reveal" style="transition-delay:.14s"><div class="pkg-img"><img src="https://prayagrajcab.com/assets/images/Triangle_tour.webp" alt="Triangle tour Prayagraj Ayodhya Varanasi" loading="lazy"/><div class="pkg-overlay"></div><div class="pkg-dist">~350 km · 3 Cities</div></div><div class="pkg-body"><h3 class="pkg-name">Triangle Tour</h3><p class="pkg-desc">Prayagraj → Ayodhya → Varanasi. Three sacred cities, one unforgettable journey.</p><div class="pkg-foot"><div class="pkg-price">₹15,500 – ₹30,000<small>2-day package</small></div><a href="packages/triangle.html" class="btn btn-gold btn-sm">Book</a></div></div></article>
+      <article class="pkg-card reveal" style="transition-delay:.21s"><div class="pkg-img"><img src="https://prayagrajcab.com/assets/images/Ayodhya.webp" alt="Prayagraj to Ayodhya cab" loading="lazy"/><div class="pkg-overlay"></div><div class="pkg-dist">340 km · ~4.5 hrs</div></div><div class="pkg-body"><h3 class="pkg-name">Prayagraj → Ayodhya</h3><p class="pkg-desc">Ram Janmabhoomi, Hanuman Garhi &amp; the sacred spiritual capital of Lord Ram.</p><div class="pkg-foot"><div class="pkg-price">₹7,500 – ₹15,000<small>drop or round trip</small></div><a href="packages/ayodhya.html" class="btn btn-gold btn-sm">Book</a></div></div></article>
+      <article class="pkg-card reveal" style="transition-delay:.28s"><div class="pkg-img"><img src="https://prayagrajcab.com/assets/images/gaya.webp" alt="Prayagraj to Gaya Bodhgaya cab" loading="lazy"/><div class="pkg-overlay"></div><div class="pkg-dist">~730 km · 2 Days</div></div><div class="pkg-body"><h3 class="pkg-name">Prayagraj → Gaya</h3><p class="pkg-desc">Vishnupad Temple &amp; Mahabodhi Temple. Essential pilgrimage for Hindu &amp; Buddhist devotees.</p><div class="pkg-foot"><div class="pkg-price">₹13,500 – ₹32,000<small>2-day tour</small></div><a href="packages/gaya.html" class="btn btn-gold btn-sm">Book</a></div></div></article>
+      <article class="pkg-card reveal" style="transition-delay:.35s"><div class="pkg-img"><img src="https://prayagrajcab.com/assets/images/Lucknow.webp" alt="Prayagraj to Lucknow cab service" loading="lazy"/><div class="pkg-overlay"></div><div class="pkg-dist">≈406 km · ~5 hrs</div></div><div class="pkg-body"><h3 class="pkg-name">Prayagraj → Lucknow</h3><p class="pkg-desc">Bara Imambara, Rumi Darwaza &amp; the City of Nawabs. Perfect for a day trip or overnight stay.</p><div class="pkg-foot"><div class="pkg-price">₹8,000 – ₹17,000<small>drop or round trip</small></div><a href="packages/lucknow.html" class="btn btn-gold btn-sm">Book</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="svc-cta">
+  <div class="container">
+    <h2 style="color:#fff">Need a <em style="color:var(--gold-lt);font-style:italic">Custom Cab</em> Service?</h2>
+    <p>Can't find what you need? Call us — we'll arrange a custom cab solution for any route, any group size, any time in Prayagraj.</p>
+    <div class="svc-cta-btns">
+      <a href="booking.html" class="btn btn-gold">🚕 Book Online Now</a>
+      <a href="tel:+919219881996" class="btn btn-outline-white">📞 Call +91 92198 81996</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer><div class="container">
+  <div class="footer-grid">
+    <div class="footer-about"><a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="white"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>Prayagraj<em style="color:var(--gold-lt)">Cab</em></a><p>Your trusted partner for safe, comfortable &amp; reliable cab services in Prayagraj. Airport transfers, outstation cabs, local sightseeing — 24/7.</p></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Airport Transfers</a></li><li><a href="services.html">Luxury Taxi</a></li><li><a href="services.html">Local Sightseeing</a></li><li><a href="services.html">Outstation Cabs</a></li><li><a href="services.html">Group Travel</a></li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="booking.html">Book a Cab</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact-us.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Info</h4><div class="fc-row"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><a href="tel:+919219881996">+91 92198 81996</a></div><div class="fc-row"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:info@prayagrajcab.com">info@prayagrajcab.com</a></div><div class="fc-row"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23-5.25-3.15V7h1.5z"/></svg><span>Available 24 Hours · 7 Days</span></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 <a href="index.html">Prayagraj Cab</a>. All cab services in Prayagraj. All Rights Reserved.</span><span>GPS-Tracked · Verified Drivers · No Hidden Charges</span></div>
+</div></footer>
+<a href="https://wa.me/919219881996?text=Hi!%20I%20want%20to%20book%20a%20cab." class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="script.js" defer></script>
+</body>
+</html>
