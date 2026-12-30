@@ -18,25 +18,29 @@
   const ham = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobileNav');
   if (ham && mobileNav) {
+    const setMobileMenuOpen = isOpen => {
+      ham.classList.toggle('open', isOpen);
+      ham.setAttribute('aria-expanded', String(isOpen));
+      mobileNav.classList.toggle('open', isOpen);
+      if (isOpen) {
+        const navbarBottom = document.querySelector('.navbar')?.getBoundingClientRect().bottom ?? 76;
+        mobileNav.style.top = `${Math.max(0, navbarBottom)}px`;
+      }
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
     ham.addEventListener('click', () => {
-      ham.classList.toggle('open');
-      mobileNav.classList.toggle('open');
-      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+      setMobileMenuOpen(!mobileNav.classList.contains('open'));
     });
     // Close on link click
     mobileNav.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
-        ham.classList.remove('open');
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
+        setMobileMenuOpen(false);
       });
     });
     // Close on outside click
     document.addEventListener('click', e => {
       if (!ham.contains(e.target) && !mobileNav.contains(e.target)) {
-        ham.classList.remove('open');
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
+        setMobileMenuOpen(false);
       }
     });
   }
