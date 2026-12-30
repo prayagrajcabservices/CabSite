@@ -5,6 +5,6 @@ compatibility_date = "2026-12-30"
 [[d1_databases]]
 binding = "DB"
 database_name = "prayagraj-cab-content"
-# Replace this with the database ID created in the Cloudflare dashboard.
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# Cloudflare D1 database ID; update this if the database is recreated.
+database_id = "9ee5bc43-bbab-44e4-8659-ebaeda00f767"
 migrations_dir = "migrations"

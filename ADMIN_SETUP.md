@@ -4,8 +4,8 @@ The dashboard lives at `/admin.html`. It saves edits to a private D1 draft. The 
 
 ## One-time Cloudflare setup
 
-1. In Cloudflare, create a D1 database named `prayagraj-cab-content`.
-2. Put its database ID in `wrangler.toml` where `REPLACE_WITH_D1_DATABASE_ID` appears. Bind it to the Pages project with the binding name `DB`.
+1. The Cloudflare account has a D1 database named `prayagraj-cab-content`. Its ID is configured in `wrangler.toml` and the Pages project uses the `DB` binding.
+2. If the database is recreated, replace `database_id` in `wrangler.toml` with the new database ID before deploying.
 3. Apply the schema from the project root with `npx wrangler d1 migrations apply prayagraj-cab-content --remote`.
 4. Add the `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` values as encrypted Pages Function secrets. Use a long unique admin password and a separate random session secret. Do not put either value in source control.
 5. Deploy the Pages project with this folder as its output directory. Keep `_routes.json` in the deployed root so only `/api/*` requests use Functions and static site requests stay on the free static hosting path.
