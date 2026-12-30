@@ -244,11 +244,21 @@
       const content = await response.json();
       window.PCABPublishedContent = content;
       const vehicles = Array.isArray(content.vehicles) ? content.vehicles : [];
+      const fullSizeVehicleImages = {
+        'honda-city': 'https://prayagrajcab.com/assets/images/HONDA-CITY_487x334.png',
+        crysta: 'https://prayagrajcab.com/assets/images/INOVA_CRYSTA-487x334.png',
+        urbania: 'https://prayagrajcab.com/assets/images/Urbania_487x334.png',
+        traveller: 'https://prayagrajcab.com/assets/images/Traveller_487x334.png'
+      };
+      const vehicleImageFor = vehicle => {
+        const image = String(vehicle?.image || '').trim();
+        return /160x85/i.test(image) ? fullSizeVehicleImages[vehicle.id] || image : image;
+      };
       const legacyVehicleKey = id => id === 'honda-city' ? 'honda_city' : id;
       if (window.PCABFares) {
         vehicles.forEach(vehicle => {
           const current = window.PCABFares.vehicles?.find(item => item.key === legacyVehicleKey(vehicle.id));
-          if (current) { current.perKm = Number(vehicle.rate); current.img = vehicle.image; }
+          if (current) { current.perKm = Number(vehicle.rate); current.img = vehicleImageFor(vehicle); }
         });
         (content.routeFares || []).forEach(route => {
           const target = window.PCABFares.routes?.[route.id];
@@ -289,7 +299,8 @@
       }
       document.querySelectorAll('img[alt]').forEach(img => {
         const vehicle = vehicleFor(img.alt);
-        if (vehicle?.image) img.src = vehicle.image;
+        const image = vehicle && vehicleImageFor(vehicle);
+        if (image) img.src = image;
       });
       document.querySelectorAll('.dropdown a,.mobile-nav a,.nav-links a').forEach(link => {
         const vehicle = vehicleFor(link.textContent);
