@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 
-  <link rel="stylesheet" href="style.css">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
@@ -71,36 +70,6 @@
 
   <!-- ═══ SHARED CSS ═══ -->
   <link rel="stylesheet" href="style.css"/>
-
-  <style>
-    /* ── Page-specific tweaks only ── */
-    /* Hero overlay: slightly warmer on homepage */
-    .slide-overlay{
-      background:linear-gradient(115deg,rgba(29,33,53,.83) 0%,rgba(29,33,53,.52) 45%,rgba(28,22,10,.14) 100%);
-    }
-    /* Highlight section: golden gradient band */
-    .highlight-band{
-      background:linear-gradient(135deg,var(--gold-dk),var(--gold),var(--gold-lt));
-      padding:36px 0;text-align:center;
-    }
-    .highlight-band p{
-      font-size:clamp(1rem,2vw,1.25rem);color:#fff;font-weight:600;
-      letter-spacing:.02em;
-    }
-    .highlight-band a{
-      display:inline-flex;align-items:center;gap:8px;
-      background:#fff;color:var(--gold-dk);
-      font-weight:700;font-size:.92rem;padding:12px 28px;
-      border-radius:var(--r-p);margin-left:20px;
-      box-shadow:0 4px 18px rgba(0,0,0,.18);
-      transition:transform var(--t2),box-shadow var(--t2);
-    }
-    .highlight-band a:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.25)}
-    @media(max-width:600px){
-      .highlight-band p{font-size:.95rem}
-      .highlight-band a{margin:14px 0 0;display:block;width:fit-content;margin:14px auto 0}
-    }
-  </style>
 </head>
 <body>
 
@@ -155,13 +124,13 @@
           Packages <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
         </a>
         <div class="dropdown" role="menu" aria-label="Tour packages">
-          <a href="packages/Airport.html" role="menuitem">✈️ Airport Pickup</a>
-          <a href="packages/Local.html" role="menuitem">🏛️ Local Sightseeing</a>
-          <a href="packages/varansi.html" role="menuitem">🕌 Prayagraj → Varanasi</a>
-          <a href="packages/triangle.html" role="menuitem">🔺 Triangle Tour</a>
-          <a href="packages/gaya.html" role="menuitem">🙏 Prayagraj → Gaya</a>
-          <a href="packages/ayodhya.html" role="menuitem">🛕 Prayagraj → Ayodhya</a>
-          <a href="packages/lucknow.html" role="menuitem">🏰 Prayagraj → Lucknow</a>
+          <a href="Packages/Airport.html" role="menuitem">✈️ Airport Pickup</a>
+          <a href="Packages/Local.html" role="menuitem">🏛️ Local Sightseeing</a>
+          <a href="Packages/varansi.html" role="menuitem">🕌 Prayagraj → Varanasi</a>
+          <a href="Packages/triangle.html" role="menuitem">🔺 Triangle Tour</a>
+          <a href="Packages/gaya.html" role="menuitem">🙏 Prayagraj → Gaya</a>
+          <a href="Packages/ayodhya.html" role="menuitem">🛕 Prayagraj → Ayodhya</a>
+          <a href="Packages/lucknow.html" role="menuitem">🏰 Prayagraj → Lucknow</a>
         </div>
       </li>
       <li>
@@ -169,26 +138,26 @@
           Car Rentals <svg class="arr" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
         </a>
         <div class="dropdown" role="menu" aria-label="Car rental options">
-          <a href="Cars/Dzire.html" role="menuitem">🚗 Swift Dzire — ₹11/km</a>
-          <a href="Cars/Amaze.html" role="menuitem">🚗 Honda Amaze — ₹15/km</a>
-          <a href="Cars/HondaCity.html" role="menuitem">🚗 Honda City — ₹20/km</a>
-          <a href="Cars/Crysta.html" role="menuitem">🚙 Innova Crysta — ₹17/km</a>
-          <a href="Cars/Innova.html" role="menuitem">🚙 Innova — ₹15/km</a>
-          <a href="Cars/Ertiga.html" role="menuitem">🚙 Ertiga — ₹14/km</a>
-          <a href="Cars/Urbania.html" role="menuitem">🚌 Urbania — ₹30/km</a>
-          <a href="Cars/Traveller.html" role="menuitem">🚌 Tempo Traveller — ₹25/km</a>
+          <a href="Car_Rentals/Dzire.html" role="menuitem">🚗 Swift Dzire — ₹11/km</a>
+          <a href="Car_Rentals/Amaze.html" role="menuitem">🚗 Honda Amaze — ₹15/km</a>
+          <a href="Car_Rentals/HondaCity.html" role="menuitem">🚗 Honda City — ₹20/km</a>
+          <a href="Car_Rentals/Crysta.html" role="menuitem">🚙 Innova Crysta — ₹17/km</a>
+          <a href="Car_Rentals/Innova.html" role="menuitem">🚙 Innova — ₹15/km</a>
+          <a href="Car_Rentals/Ertiga.html" role="menuitem">🚙 Ertiga — ₹14/km</a>
+          <a href="Car_Rentals/Urbania.html" role="menuitem">🚌 Urbania — ₹30/km</a>
+          <a href="Car_Rentals/Traveller.html" role="menuitem">🚌 Tempo Traveller — ₹25/km</a>
         </div>
       </li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="contact-us.html">Contact</a></li>
     </ul>
 
-    <div style="display:flex;align-items:center;gap:14px;flex-shrink:0">
+    <div class="nav-action-group">
       <div class="nav-phone">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-        <div><a href="tel:+919219881996" style="color:var(--ink)">+91 92198 81996</a><small>24/7 Available</small></div>
+        <div><a href="tel:+919219881996">+91 92198 81996</a><small>24/7 Available</small></div>
       </div>
-      <a href="booking.html" class="nav-cta nav-links>li>a" style="display:inline-flex;align-items:center;gap:6px">
+      <a href="booking.html" class="nav-cta">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
         Book Now
       </a>
@@ -208,21 +177,21 @@
   <a href="booking.html">Book a Cab <span>›</span></a>
   <a href="services.html">Services <span>›</span></a>
   <div class="m-section">Packages</div>
-  <a href="packages/Airport.html">✈️ Airport Pickup <span>›</span></a>
-  <a href="packages/Local.html">🏛️ Local Sightseeing <span>›</span></a>
-  <a href="packages/varansi.html">🕌 Prayagraj → Varanasi <span>›</span></a>
-  <a href="packages/triangle.html">🔺 Triangle Tour <span>›</span></a>
-  <a href="packages/gaya.html">🙏 Prayagraj → Gaya <span>›</span></a>
-  <a href="packages/ayodhya.html">🛕 Prayagraj → Ayodhya <span>›</span></a>
-  <a href="packages/lucknow.html">🏰 Prayagraj → Lucknow <span>›</span></a>
+  <a href="Packages/Airport.html">✈️ Airport Pickup <span>›</span></a>
+  <a href="Packages/Local.html">🏛️ Local Sightseeing <span>›</span></a>
+  <a href="Packages/varansi.html">🕌 Prayagraj → Varanasi <span>›</span></a>
+  <a href="Packages/triangle.html">🔺 Triangle Tour <span>›</span></a>
+  <a href="Packages/gaya.html">🙏 Prayagraj → Gaya <span>›</span></a>
+  <a href="Packages/ayodhya.html">🛕 Prayagraj → Ayodhya <span>›</span></a>
+  <a href="Packages/lucknow.html">🏰 Prayagraj → Lucknow <span>›</span></a>
   <div class="m-section">Car Rentals</div>
-  <a href="Cars/Dzire.html">Swift Dzire — ₹11/km <span>›</span></a>
-  <a href="Cars/Crysta.html">Innova Crysta — ₹17/km <span>›</span></a>
-  <a href="Cars/Urbania.html">Urbania — ₹30/km <span>›</span></a>
+  <a href="Car_Rentals/Dzire.html">Swift Dzire — ₹11/km <span>›</span></a>
+  <a href="Car_Rentals/Crysta.html">Innova Crysta — ₹17/km <span>›</span></a>
+  <a href="Car_Rentals/Urbania.html">Urbania — ₹30/km <span>›</span></a>
   <div class="m-section">More</div>
   <a href="blog.html">Blog <span>›</span></a>
   <a href="contact-us.html">Contact <span>›</span></a>
-  <a href="booking.html" class="m-book">🚕 Book Your Cab Now</a>
+  <div class="m-section">Car Rentals</div><a href="Car_Rentals/Amaze.html">?? Honda Amaze ? ?15/km<span>?</span></a><a href="Car_Rentals/HondaCity.html">?? Honda City ? ?20/km<span>?</span></a><a href="Car_Rentals/Innova.html">?? Innova ? ?15/km<span>?</span></a><a href="Car_Rentals/Ertiga.html">?? Ertiga ? ?14/km<span>?</span></a><a href="Car_Rentals/Traveller.html">?? Tempo Traveller ? ?25/km<span>?</span></a><a href="booking.html" class="m-book">🚕 Book Your Cab Now</a>
 </nav>
 
 <!-- ═══════════════════════════════════════════
@@ -233,7 +202,7 @@
 
   <!-- Slide 1 -->
   <article class="slide active" aria-hidden="false">
-    <div class="slide-bg" style="background-image:url('https://prayagrajcab.com/assets/images/Main-1920x766.webp')" role="img" aria-label="Prayagraj Cab taxi service"></div>
+    <div class="slide-bg slide-bg--1" role="img" aria-label="Prayagraj Cab taxi service"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
       <div class="slide-eyebrow">GPS-Based Dispatch · Always On Time</div>
@@ -251,14 +220,14 @@
 
   <!-- Slide 2 -->
   <article class="slide" aria-hidden="true">
-    <div class="slide-bg" style="background-image:url('https://prayagrajcab.com/assets/images/Main_2-1920x766.webp')" role="img" aria-label="Prayagraj city sightseeing tour"></div>
+    <div class="slide-bg slide-bg--2" role="img" aria-label="Prayagraj city sightseeing tour"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
       <div class="slide-eyebrow">City Sightseeing Tours · Local Expert Drivers</div>
       <h1>Discover the <em>Heritage</em><br/>of Prayagraj</h1>
       <p>Explore Sangam, Anand Bhavan, Khusro Bagh &amp; all famous landmarks. Our local drivers know every corner of the holy city.</p>
       <div class="hero-cta">
-        <a href="packages/Local.html" class="btn btn-gold">View City Tours</a>
+        <a href="Packages/Local.html" class="btn btn-gold">View City Tours</a>
         <a href="tel:+919219881996" class="btn btn-outline-white">📞 Call Now</a>
       </div>
     </div>
@@ -266,7 +235,7 @@
 
   <!-- Slide 3 -->
   <article class="slide" aria-hidden="true">
-    <div class="slide-bg" style="background-image:url('https://prayagrajcab.com/assets/images/Main_3-1920x766.webp')" role="img" aria-label="Outstation taxi from Prayagraj"></div>
+    <div class="slide-bg slide-bg--3" role="img" aria-label="Outstation taxi from Prayagraj"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
       <div class="slide-eyebrow">Outstation Cabs · Varanasi · Ayodhya · Lucknow</div>
@@ -298,7 +267,7 @@
 
   <!-- Floating stats -->
   <div class="hero-stats" aria-label="Key statistics">
-    <div class="hstat"><strong>5000<span style="font-size:1.2rem">+</span></strong><span>Happy Rides</span></div>
+    <div class="hstat"><strong>5000<span class="hstat-plus">+</span></strong><span>Happy Rides</span></div>
     <div class="hstat"><strong>8</strong><span>Car Models</span></div>
     <div class="hstat"><strong>24/7</strong><span>Support</span></div>
   </div>
@@ -341,15 +310,15 @@
         <div class="stat-num" data-target="5000" data-suffix="+">0</div>
         <div class="stat-lbl">Happy Customers Served</div>
       </div>
-      <div class="stat-card reveal" style="transition-delay:.1s">
+      <div class="stat-card reveal delay-1">
         <div class="stat-num" data-target="8" data-suffix="+">0</div>
         <div class="stat-lbl">Car Models Available</div>
       </div>
-      <div class="stat-card reveal" style="transition-delay:.2s">
+      <div class="stat-card reveal delay-2">
         <div class="stat-num" data-target="7" data-suffix="">0</div>
         <div class="stat-lbl">Curated Tour Packages</div>
       </div>
-      <div class="stat-card reveal" style="transition-delay:.3s">
+      <div class="stat-card reveal delay-3">
         <div class="stat-num" data-target="24" data-suffix="/7">0</div>
         <div class="stat-lbl">Hours Available Daily</div>
       </div>
@@ -365,8 +334,8 @@
     <div class="fleet-hd">
       <div>
         <div class="label reveal-l">Our Fleet</div>
-        <h2 class="section-title reveal-l" id="fleet-title" style="transition-delay:.08s">Choose Your <em>Perfect Ride</em></h2>
-        <p class="sub reveal-l" style="transition-delay:.16s">Well-maintained AC vehicles driven by experienced local professionals — starting at just ₹11/km.</p>
+        <h2 class="section-title reveal-l delay-08" id="fleet-title">Choose Your <em>Perfect Ride</em></h2>
+        <p class="sub reveal-l delay-16">Well-maintained AC vehicles driven by experienced local professionals — starting at just ₹11/km.</p>
       </div>
       <div class="fleet-tabs reveal-r">
         <button class="ftab active" data-tab="sedan" aria-pressed="true">Sedan</button>
@@ -391,11 +360,11 @@
             <div class="spec"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 3 Passengers</div>
             <div class="spec">AC</div>
           </div>
-          <a href="Cars/Dzire.html" class="car-cta" aria-label="Book Swift Dzire in Prayagraj">Select &amp; Book →</a>
+          <a href="Car_Rentals/Dzire.html" class="car-cta" aria-label="Book Swift Dzire in Prayagraj">Select &amp; Book →</a>
         </div>
       </article>
 
-      <article class="car-card reveal" style="transition-delay:.1s">
+      <article class="car-card reveal delay-1">
         <div class="car-img-box">
           <img src="https://prayagrajcab.com/assets/images/AMAZE_487x334.png" alt="Honda Amaze cab in Prayagraj" loading="lazy" width="320" height="155"/>
         </div>
@@ -409,11 +378,11 @@
             <div class="spec"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 3 Passengers</div>
             <div class="spec">AC</div>
           </div>
-          <a href="Cars/Amaze.html" class="car-cta" aria-label="Book Honda Amaze in Prayagraj">Select &amp; Book →</a>
+          <a href="Car_Rentals/Amaze.html" class="car-cta" aria-label="Book Honda Amaze in Prayagraj">Select &amp; Book →</a>
         </div>
       </article>
 
-      <article class="car-card reveal" style="transition-delay:.2s">
+      <article class="car-card reveal delay-2">
         <div class="car-img-box">
           <img src="https://prayagrajcab.com/assets/images/HONDA-CITY_487x334.png" alt="Honda City taxi Prayagraj" loading="lazy" width="320" height="155"/>
         </div>
@@ -427,7 +396,7 @@
             <div class="spec"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 3 Passengers</div>
             <div class="spec">AC</div>
           </div>
-          <a href="Cars/HondaCity.html" class="car-cta" aria-label="Book Honda City in Prayagraj">Select &amp; Book →</a>
+          <a href="Car_Rentals/HondaCity.html" class="car-cta" aria-label="Book Honda City in Prayagraj">Select &amp; Book →</a>
         </div>
       </article>
     </div>
@@ -444,12 +413,12 @@
           <div class="car-price">₹17 <small>/ km onwards</small></div>
           <p class="car-desc">Premium interiors, smoother ride — the best SUV for business travel and families wanting superior outstation comfort from Prayagraj.</p>
           <div class="car-specs"><div class="spec">2 Bags</div><div class="spec">6 Passengers</div><div class="spec">AC</div></div>
-          <a href="Cars/Crysta.html" class="car-cta">Select &amp; Book →</a>
+          <a href="Car_Rentals/Crysta.html" class="car-cta">Select &amp; Book →</a>
         </div>
       </article>
-      <article class="car-card reveal" style="transition-delay:.1s">
+      <article class="car-card reveal delay-1">
         <div class="car-img-box">
-          <img src="https://prayagrajcab.com/assets/images/ERTIGA_487x334 .png" alt="Maruti Ertiga cab Prayagraj" loading="lazy" width="320" height="155"/>
+          <img src="https://prayagrajcab.com/assets/images/ERTIGA_487x334.png" alt="Maruti Ertiga cab Prayagraj" loading="lazy" width="320" height="155"/>
         </div>
         <div class="car-body">
           <div class="car-type"><span class="badge badge-gold">MUV</span></div>
@@ -457,10 +426,10 @@
           <div class="car-price">₹14 <small>/ km onwards</small></div>
           <p class="car-desc">Smart &amp; economical 7-seater. Cost-effective family vehicle for local Prayagraj sightseeing and short outstation trips.</p>
           <div class="car-specs"><div class="spec">2 Bags</div><div class="spec">6 Passengers</div><div class="spec">AC</div></div>
-          <a href="Cars/Ertiga.html" class="car-cta">Select &amp; Book →</a>
+          <a href="Car_Rentals/Ertiga.html" class="car-cta">Select &amp; Book →</a>
         </div>
       </article>
-      <article class="car-card reveal" style="transition-delay:.2s">
+      <article class="car-card reveal delay-2">
         <div class="car-img-box">
           <img src="https://prayagrajcab.com/assets/images/INNOVA-OLD_487x334.png" alt="Toyota Innova taxi Prayagraj" loading="lazy" width="320" height="155"/>
         </div>
@@ -470,7 +439,7 @@
           <div class="car-price">₹15 <small>/ km onwards</small></div>
           <p class="car-desc">Industry standard for group comfort. Robust suspension &amp; ample legroom — ideal for multi-day pilgrimage tours from Prayagraj.</p>
           <div class="car-specs"><div class="spec">2 Bags</div><div class="spec">6 Passengers</div><div class="spec">AC</div></div>
-          <a href="Cars/Innova.html" class="car-cta">Select &amp; Book →</a>
+          <a href="Car_Rentals/Innova.html" class="car-cta">Select &amp; Book →</a>
         </div>
       </article>
     </div>
@@ -487,10 +456,10 @@
           <div class="car-price">₹30 <small>/ km onwards</small></div>
           <p class="car-desc">Plush reclining seats &amp; personalized AC vents. Premium group travel experience for pilgrimage &amp; corporate outings from Prayagraj.</p>
           <div class="car-specs"><div class="spec">Large Luggage</div><div class="spec">13 Passengers</div><div class="spec">AC</div></div>
-          <a href="Cars/Urbania.html" class="car-cta">Select &amp; Book →</a>
+          <a href="Car_Rentals/Urbania.html" class="car-cta">Select &amp; Book →</a>
         </div>
       </article>
-      <article class="car-card reveal" style="transition-delay:.1s">
+      <article class="car-card reveal delay-1">
         <div class="car-img-box">
           <img src="https://prayagrajcab.com/assets/images/Traveller_487x334.png" alt="Tempo Traveller group cab Prayagraj" loading="lazy" width="320" height="155"/>
         </div>
@@ -500,7 +469,7 @@
           <div class="car-price">₹25 <small>/ km onwards</small></div>
           <p class="car-desc">Best for groups of 9–17 passengers. Spacious interiors &amp; dedicated luggage space — essential for group pilgrimages from Prayagraj.</p>
           <div class="car-specs"><div class="spec">Large Luggage</div><div class="spec">17 Passengers</div><div class="spec">AC</div></div>
-          <a href="Cars/Traveller.html" class="car-cta">Select &amp; Book →</a>
+          <a href="Car_Rentals/Traveller.html" class="car-cta">Select &amp; Book →</a>
         </div>
       </article>
     </div>
@@ -540,12 +509,12 @@
           <p class="pkg-desc">Visit <strong>Sangam, Anand Bhavan, Khusro Bagh, All Saints Cathedral</strong> and more iconic landmarks. Perfect 1-day city tour by cab.</p>
           <div class="pkg-foot">
             <div class="pkg-price">₹4,000 – ₹8,000<small>per cab, all inclusive</small></div>
-            <a href="packages/Local.html" class="btn btn-gold btn-sm" aria-label="Book Prayagraj local sightseeing package">Book Now</a>
+            <a href="Packages/Local.html" class="btn btn-gold btn-sm" aria-label="Book Prayagraj local sightseeing package">Book Now</a>
           </div>
         </div>
       </article>
 
-      <article class="pkg-card reveal" style="transition-delay:.07s">
+      <article class="pkg-card reveal delay-07">
         <div class="pkg-img">
           <img src="https://prayagrajcab.com/assets/images/PrayagrajToVaransi.webp" alt="Prayagraj to Varanasi cab service" loading="lazy" width="400" height="205"/>
           <div class="pkg-overlay"></div>
@@ -556,12 +525,12 @@
           <p class="pkg-desc">Explore <strong>Kashi Vishwanath Temple, Dashashwamedh Ghat &amp; Ganga Aarti</strong>. One of the most booked outstation cab routes from Prayagraj.</p>
           <div class="pkg-foot">
             <div class="pkg-price">₹3,500 – ₹12,000<small>drop or round trip</small></div>
-            <a href="packages/varansi.html" class="btn btn-gold btn-sm" aria-label="Book Prayagraj to Varanasi cab">Book Now</a>
+            <a href="Packages/varansi.html" class="btn btn-gold btn-sm" aria-label="Book Prayagraj to Varanasi cab">Book Now</a>
           </div>
         </div>
       </article>
 
-      <article class="pkg-card reveal" style="transition-delay:.14s">
+      <article class="pkg-card reveal delay-14">
         <div class="pkg-img">
           <img src="https://prayagrajcab.com/assets/images/Triangle_tour.webp" alt="Triangle tour Prayagraj Ayodhya Varanasi cab" loading="lazy" width="400" height="205"/>
           <div class="pkg-overlay"></div>
@@ -572,12 +541,12 @@
           <p class="pkg-desc">Cover all 3 sacred cities: <strong>Sangam, Ram Janmabhoomi &amp; Kashi Vishwanath</strong> in one memorable pilgrimage cab package.</p>
           <div class="pkg-foot">
             <div class="pkg-price">₹15,500 – ₹30,000<small>2-day tour package</small></div>
-            <a href="packages/triangle.html" class="btn btn-gold btn-sm">Book Now</a>
+            <a href="Packages/triangle.html" class="btn btn-gold btn-sm">Book Now</a>
           </div>
         </div>
       </article>
 
-      <article class="pkg-card reveal" style="transition-delay:.21s">
+      <article class="pkg-card reveal delay-21">
         <div class="pkg-img">
           <img src="https://prayagrajcab.com/assets/images/Ayodhya.webp" alt="Prayagraj to Ayodhya cab taxi" loading="lazy" width="400" height="205"/>
           <div class="pkg-overlay"></div>
@@ -588,12 +557,12 @@
           <p class="pkg-desc">Comfortable cab to the birthplace of Lord Ram. Visit <strong>Ram Janmabhoomi, Hanuman Garhi &amp; Kanak Bhavan</strong>. Major pilgrimage route.</p>
           <div class="pkg-foot">
             <div class="pkg-price">₹7,500 – ₹15,000<small>drop or round trip</small></div>
-            <a href="packages/ayodhya.html" class="btn btn-gold btn-sm">Book Now</a>
+            <a href="Packages/ayodhya.html" class="btn btn-gold btn-sm">Book Now</a>
           </div>
         </div>
       </article>
 
-      <article class="pkg-card reveal" style="transition-delay:.28s">
+      <article class="pkg-card reveal delay-28">
         <div class="pkg-img">
           <img src="https://prayagrajcab.com/assets/images/gaya.webp" alt="Prayagraj to Gaya Bodhgaya cab" loading="lazy" width="400" height="205"/>
           <div class="pkg-overlay"></div>
@@ -604,12 +573,12 @@
           <p class="pkg-desc">Crucial pilgrimage route covering <strong>Vishnupad Temple (Gaya)</strong> and <strong>Mahabodhi Temple (Bodhgaya)</strong> for Hindu &amp; Buddhist devotees.</p>
           <div class="pkg-foot">
             <div class="pkg-price">₹13,500 – ₹32,000<small>per cab, 2-day tour</small></div>
-            <a href="packages/gaya.html" class="btn btn-gold btn-sm">Book Now</a>
+            <a href="Packages/gaya.html" class="btn btn-gold btn-sm">Book Now</a>
           </div>
         </div>
       </article>
 
-      <article class="pkg-card reveal" style="transition-delay:.35s">
+      <article class="pkg-card reveal delay-35">
         <div class="pkg-img">
           <img src="https://prayagrajcab.com/assets/images/Lucknow.webp" alt="Prayagraj to Lucknow cab taxi service" loading="lazy" width="400" height="205"/>
           <div class="pkg-overlay"></div>
@@ -620,7 +589,7 @@
           <p class="pkg-desc">AC cab to the City of Nawabs. Visit <strong>Bara Imambara, Rumi Darwaza &amp; Hazratganj</strong>. Perfect for day trip or overnight stay.</p>
           <div class="pkg-foot">
             <div class="pkg-price">₹8,000 – ₹17,000<small>drop or round trip</small></div>
-            <a href="packages/lucknow.html" class="btn btn-gold btn-sm">Book Now</a>
+            <a href="Packages/lucknow.html" class="btn btn-gold btn-sm">Book Now</a>
           </div>
         </div>
       </article>
@@ -646,27 +615,27 @@
         <p class="rv-text">"Excellent cab service in Prayagraj! The driver was punctual, professional, and the car was spotlessly clean. Made my Varanasi trip completely stress-free. Will definitely book again!"</p>
         <div class="rv-person"><div class="rv-avatar">R</div><div><div class="rv-name">Rahul Sharma</div><div class="rv-trip">Prayagraj → Varanasi</div></div></div>
       </article>
-      <article class="rv-card reveal" style="transition-delay:.08s">
+      <article class="rv-card reveal delay-08">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="rv-text">"Booked Innova Crysta for our family trip to Ayodhya. Very comfortable, knowledgeable driver, and fair pricing. Best outstation cab service from Prayagraj I've used!"</p>
         <div class="rv-person"><div class="rv-avatar">P</div><div><div class="rv-name">Priya Gupta</div><div class="rv-trip">Prayagraj → Ayodhya</div></div></div>
       </article>
-      <article class="rv-card reveal" style="transition-delay:.16s">
+      <article class="rv-card reveal delay-16">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="rv-text">"Used their airport cab service multiple times. Always on time, no hidden charges, very smooth booking. Best taxi service in Prayagraj without any doubt!"</p>
         <div class="rv-person"><div class="rv-avatar">A</div><div><div class="rv-name">Amit Verma</div><div class="rv-trip">Prayagraj Airport Transfers</div></div></div>
       </article>
-      <article class="rv-card reveal" style="transition-delay:.24s">
+      <article class="rv-card reveal delay-24">
         <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
         <p class="rv-text">"The local sightseeing cab tour was fantastic. Our driver showed us every corner of Prayagraj including places we'd have never found ourselves. Great experience!"</p>
         <div class="rv-person"><div class="rv-avatar">S</div><div><div class="rv-name">Sunita Mishra</div><div class="rv-trip">Prayagraj Local Sightseeing</div></div></div>
       </article>
-      <article class="rv-card reveal" style="transition-delay:.32s">
+      <article class="rv-card reveal delay-32">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="rv-text">"Rented Tempo Traveller for our group of 15 for a pilgrimage from Prayagraj. Excellent spacious vehicle, cooperative driver. Will use again for group travel!"</p>
         <div class="rv-person"><div class="rv-avatar">D</div><div><div class="rv-name">Dinesh Pandey</div><div class="rv-trip">Group Pilgrimage Tour</div></div></div>
       </article>
-      <article class="rv-card reveal" style="transition-delay:.4s">
+      <article class="rv-card reveal delay-40">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="rv-text">"Booked the Triangle Tour package — covered Prayagraj, Ayodhya and Varanasi in 2 days! Comfortable AC cab, great driver, and very reasonable price. Highly recommended!"</p>
         <div class="rv-person"><div class="rv-avatar">M</div><div><div class="rv-name">Meena Singh</div><div class="rv-trip">Triangle Tour Package</div></div></div>
@@ -685,7 +654,7 @@
       <h2 class="section-title" id="places-title">Top Places to Visit <em>in Prayagraj</em></h2>
       <p class="sub">See what other travellers love to explore — based on bookings &amp; ratings. Our cabs cover all these landmarks daily.</p>
     </div>
-    <div class="places-grid" style="margin-top:48px">
+    <div class="places-grid">
 
       <article class="pl-card reveal">
         <div class="pl-img">
@@ -701,7 +670,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.07s">
+      <article class="pl-card reveal delay-07">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/Prayagraj_Fort.webp" alt="Allahabad Fort Prayagraj historical monument" loading="lazy" width="300" height="165"/>
         </div>
@@ -715,7 +684,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.14s">
+      <article class="pl-card reveal delay-14">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/Anand_Bhavan.webp" alt="Anand Bhavan Nehru family museum Prayagraj" loading="lazy" width="300" height="165"/>
         </div>
@@ -729,7 +698,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.21s">
+      <article class="pl-card reveal delay-21">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/Khusro_Bag.webp" alt="Khusro Bagh Mughal garden Prayagraj" loading="lazy" width="300" height="165"/>
         </div>
@@ -743,7 +712,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.28s">
+      <article class="pl-card reveal delay-28">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/Akshayavat_Temple.webp" alt="Akshayvat immortal banyan tree temple Prayagraj" loading="lazy" width="300" height="165"/>
         </div>
@@ -757,7 +726,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.35s">
+      <article class="pl-card reveal delay-35">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/Lete_Hanuman_Ji_Mandir.webp" alt="Lete Hanuman Ji Temple Prayagraj" loading="lazy" width="300" height="165"/>
         </div>
@@ -771,7 +740,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.42s">
+      <article class="pl-card reveal delay-42">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/Manka_Meshwar.jpg" alt="Mankameshwar Shiva Temple Prayagraj" loading="lazy" width="300" height="165"/>
         </div>
@@ -785,7 +754,7 @@
         </div>
       </article>
 
-      <article class="pl-card reveal" style="transition-delay:.49s">
+      <article class="pl-card reveal delay-49">
         <div class="pl-img">
           <img src="https://prayagrajcab.com/assets/images/NagVashuki_Temple.webp" alt="Nagavasuki Temple Prayagraj serpent god shrine" loading="lazy" width="300" height="165"/>
         </div>
@@ -811,8 +780,8 @@
     <div class="book-grid">
 
       <div class="book-info reveal-l">
-        <div class="label" style="color:var(--gold-lt)">Book Your Cab</div>
-        <h2 id="booking-title">Ready for a<br/><em style="color:var(--gold-lt)">Smooth Journey?</em></h2>
+        <div class="label">Book Your Cab</div>
+        <h2 id="booking-title">Ready for a<br/><em>Smooth Journey?</em></h2>
         <p>Fill the quick form — our team confirms your Prayagraj cab booking within minutes. Available 24 hours, 7 days a week.</p>
         <div class="why-list">
           <div class="why-item">
@@ -834,7 +803,7 @@
         </div>
       </div>
 
-      <div class="book-form reveal-r" style="transition-delay:.12s">
+      <div class="book-form reveal-r delay-12">
         <h3>Book Your Taxi in Prayagraj</h3>
         <form id="bookingForm" novalidate aria-label="Cab booking form">
           <div class="form-row">
@@ -849,7 +818,7 @@
             <div class="fg"><label class="flabel" for="bdate">Travel Date</label><input class="finput" id="bdate" type="date" required/></div>
             <div class="fg"><label class="flabel" for="bpax">Passengers</label><input class="finput" id="bpax" type="number" placeholder="No. of travellers" min="1" max="17"/></div>
           </div>
-          <div class="form-row ffull" style="margin-bottom:14px">
+          <div class="form-row ffull">
             <div class="fg ffull"><label class="flabel" for="bcar">Car Type</label>
               <select class="finput" id="bcar" required>
                 <option value="">— Select a vehicle —</option>
@@ -887,11 +856,11 @@
     <div class="footer-grid">
 
       <div class="footer-about">
-        <a href="index.html" class="logo" style="margin-bottom:0" aria-label="Prayagraj Cab homepage">
+        <a href="index.html" class="logo" aria-label="Prayagraj Cab homepage">
           <div class="logo-mark">
             <svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18.92 6.01L17.5 5h-11L3 12v8h2v-1h14v1h2v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
           </div>
-          Prayagraj<em style="color:var(--gold-lt)">Cab</em>
+          Prayagraj<em>Cab</em>
         </a>
         <p>Your trusted partner for safe, comfortable &amp; reliable cab services in Prayagraj. City rides, Prayagraj airport transfers, and outstation trips to Varanasi, Ayodhya, Lucknow &amp; beyond — all with verified professional drivers.</p>
       </div>
@@ -902,7 +871,7 @@
           <li><a href="services.html">Luxury Taxi Service</a></li>
           <li><a href="services.html">Luxury Tour Cabs</a></li>
           <li><a href="services.html">Sightseeing Packages</a></li>
-          <li><a href="packages/Airport.html">Airport Cab Pickup</a></li>
+          <li><a href="Packages/Airport.html">Airport Cab Pickup</a></li>
           <li><a href="services.html">Outstation Cabs</a></li>
         </ul>
       </div>
@@ -912,7 +881,7 @@
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="booking.html">Book a Cab</a></li>
-          <li><a href="packages/Local.html">Local Sightseeing</a></li>
+          <li><a href="Packages/Local.html">Local Sightseeing</a></li>
           <li><a href="blog.html">Blog</a></li>
           <li><a href="contact-us.html">Contact Us</a></li>
         </ul>
@@ -942,6 +911,6 @@
 <!-- ═══════════════════════════════════════════
      SHARED JAVASCRIPT
 ═══════════════════════════════════════════ -->
-<script src="script.js" defer></script>
+<script src="script.js?v=admin-drafts-1" defer></script>
 </body>
 </html>

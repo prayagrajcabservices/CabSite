@@ -1,0 +1,837 @@
+/* ================================================================
+   PRAYAGRAJ CAB — Car Rental Pages Stylesheet
+   File       : Cars/car_rental.css
+   Depends on : ../style.css   (load BEFORE this file — defines all
+                CSS variables, fonts, buttons, navbar, footer, .reveal
+                animation classes, and .wa-float used on this page)
+   Used by    : Dzire.html · Amaze.html · HondaCity.html · Crysta.html
+                Innova.html · Ertiga.html · Urbania.html · Traveller.html
+
+   RULE: No <style> blocks and no inline style="" attributes are
+   permitted in any Car Rental HTML file. Every visual rule for
+   these 8 pages lives in this single file.
+
+   ================================================================
+   TABLE OF CONTENTS
+   ─────────────────
+   §1  Car Hero (image + name + rate + CTAs)
+   §2  Why Choose This Car (4-bullet feature list)
+   §3  Booking Form (dynamic — submits to WhatsApp via car_rental.js)
+   §4  Fare Table (dynamic — populated by car_rental.js from fares.js)
+   §5  Full Specification Table
+   §6  Best-For List
+   §7  Important Information (shared Terms & Conditions block)
+   §8  Popular Routes Cards (dynamic price injection)
+   §9  Other Cars Grid
+   §10 Booking CTA Band
+   §11 Shared Section Heading Helper
+   §12 Animations
+   §13 Responsive Overrides
+   ================================================================ */
+
+
+/* ════════════════════════════════════════════════════════════════
+   §1  CAR HERO
+   Two-column layout: car image (left) + info column (right).
+   Collapses to a single stacked column on tablet/mobile.
+   ════════════════════════════════════════════════════════════════ */
+
+.car-hero {
+  background: var(--bg2);
+  padding: clamp(40px, 6vw, 72px) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.car-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Image column */
+.car-hero-image-wrap {
+  background: linear-gradient(145deg, #F5F2EA, #ECE9E0);
+  border-radius: var(--r-xl);
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+.car-hero-image-wrap img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  /* fade + scale in on page load — see §12 */
+  animation: carHeroImageIn 0.7s var(--ease) both;
+}
+
+/* Info column */
+.car-hero-info { min-width: 0; }
+
+/* Breadcrumb */
+.car-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.car-breadcrumb a       { color: var(--gold); transition: color var(--t1); }
+.car-breadcrumb a:hover { color: var(--gold-dk); }
+.crumb-sep              { color: var(--muted); opacity: 0.6; }
+
+/* Type label above heading, e.g. "Sedan · Budget" */
+.car-type-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+/* Heading row with rate badge inline */
+.car-hero-info h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.car-hero-rate {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.car-hero-rate small {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+.car-hero-tagline {
+  font-size: 0.97rem;
+  color: var(--body);
+  line-height: 1.75;
+  margin-bottom: 26px;
+  max-width: 540px;
+}
+
+/* Quick spec chip row */
+.car-spec-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  list-style: none;
+}
+.spec-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-p);
+  padding: 8px 16px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--body);
+  transition: border-color var(--t2), transform var(--t2);
+}
+.spec-chip:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+.spec-chip svg { width: 15px; height: 15px; fill: var(--gold); flex-shrink: 0; }
+
+/* Primary CTA row */
+.car-hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+/* Trust chip row — small text badges below CTAs */
+.car-trust-chips {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  list-style: none;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+.car-trust-chips li::before { content: '✔ '; color: var(--gold); font-weight: 700; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §2  WHY CHOOSE THIS CAR
+   Heading + intro line + 4-bullet feature grid
+   ════════════════════════════════════════════════════════════════ */
+
+.why-choose-section { background: var(--bg); }
+
+.why-choose-intro {
+  font-size: 0.95rem;
+  color: var(--body);
+  margin: 8px 0 28px;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.why-choose-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  padding: 24px;
+  transition: transform var(--t2), box-shadow var(--t2), border-color var(--t2);
+}
+.why-choose-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-m);
+  border-color: var(--border-gold);
+}
+.why-choose-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.why-choose-card h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.why-choose-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §3  BOOKING FORM
+   Dynamic form — car_rental.js intercepts submit, builds a
+   formatted message, and opens WhatsApp with the details pre-filled.
+   Car type field is locked/read-only per page (set via data attribute).
+   ════════════════════════════════════════════════════════════════ */
+
+.car-booking-section {
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+.car-booking-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9952A' fill-opacity='.035'%3E%3Cpath d='M20 10l10 17.32H10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.car-booking-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.car-booking-intro h2  { color: #fff; margin-bottom: 16px; }
+.car-booking-intro p    { color: rgba(255,255,255,0.52); line-height: 1.8; margin-bottom: 28px; font-size: 0.95rem; }
+
+.car-booking-benefits { display: flex; flex-direction: column; gap: 14px; }
+.cbb-item { display: flex; align-items: flex-start; gap: 12px; }
+.cbb-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: rgba(37, 211, 102, 0.10);
+  border: 1px solid rgba(37, 211, 102, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cbb-icon svg { width: 18px; height: 18px; fill: #25D366; }
+.cbb-text strong { display: block; font-size: 0.88rem; color: #fff; font-weight: 700; margin-bottom: 2px; }
+.cbb-text span    { font-size: 0.8rem; color: rgba(255,255,255,0.42); }
+
+/* The form card itself */
+.car-booking-form {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  backdrop-filter: blur(14px);
+}
+.cbf-title {
+  color: #fff;
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+.cbf-subtitle {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.83rem;
+  margin-bottom: 24px;
+}
+
+.cbf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.cbf-group { display: flex; flex-direction: column; gap: 7px; }
+.cbf-group.full { grid-column: 1 / -1; }
+
+.cbf-label {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-lt);
+}
+.cbf-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--r-s);
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color var(--t1), background var(--t1);
+}
+.cbf-input:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.09); }
+.cbf-input::placeholder { color: rgba(255,255,255,0.28); }
+
+/* The "Car Type" field is pre-filled and read-only on every car page */
+.cbf-input[readonly] {
+  background: rgba(201,149,42,0.08);
+  border-color: rgba(201,149,42,0.3);
+  color: var(--gold-lt);
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.cbf-submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: var(--r-p);
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(37,211,102,0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  transition: transform var(--t2), box-shadow var(--t2), filter var(--t2);
+}
+.cbf-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(37,211,102,0.42); filter: brightness(1.05); }
+.cbf-submit svg { width: 18px; height: 18px; fill: currentColor; }
+
+.cbf-note {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.32);
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* Inline success state shown briefly after submit, before WhatsApp opens */
+.cbf-success {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: rgba(37,211,102,0.12);
+  border: 1px solid rgba(37,211,102,0.35);
+  border-radius: var(--r-s);
+  padding: 12px 16px;
+  color: #25D366;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 14px;
+}
+.cbf-success.show { display: flex; }
+.cbf-success svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §4  FARE TABLE (dynamic)
+   This car's fare across every route. Rendered entirely by
+   car_rental.js → renderCarFareTable(carKey, containerId).
+   CSS here only styles the container, loading state, and table
+   chrome — no fare data lives in this file.
+   ════════════════════════════════════════════════════════════════ */
+
+.car-fares-section { background: var(--bg); }
+
+.car-section-header { margin-bottom: 36px; }
+
+/* Loading spinner shown before JS renders the table */
+.fare-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.fare-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--border-gold);
+  border-top-color: var(--gold);
+  animation: carSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* "Prices loaded from fares.js" notice bar above the table */
+.fare-update-notice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(201,149,42,0.07);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--r-s);
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  color: var(--body);
+  margin-bottom: 16px;
+}
+.fare-update-notice svg  { fill: var(--gold); flex-shrink: 0; width: 14px; height: 14px; }
+.fare-update-notice code { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.72rem; color: var(--gold-dk); }
+.fare-update-notice a    { color: var(--gold); font-weight: 600; }
+
+.fare-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.fare-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.fare-table thead tr { background: var(--bg-dark); }
+.fare-table thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gold-lt);
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.fare-table thead th:last-child { text-align: right; }
+.fare-table tbody tr { border-bottom: 1px solid var(--border); transition: background var(--t1); }
+.fare-table tbody tr:last-child { border-bottom: none; }
+.fare-table tbody tr:hover       { background: var(--gold-pale); }
+.fare-table tbody td { padding: 14px 16px; color: var(--body); vertical-align: middle; }
+.fare-table tbody td:first-child { font-weight: 700; color: var(--ink); }
+.fare-price-cell {
+  text-align: right !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--gold) !important;
+  white-space: nowrap;
+}
+.fare-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.65;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border-radius: var(--r-s);
+  border-left: 3px solid var(--gold);
+}
+.fare-cta-strip { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.fare-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 12px 24px;
+  border-radius: var(--r-p);
+  box-shadow: var(--sh-g);
+  transition: transform var(--t2), box-shadow var(--t2);
+}
+.fare-book-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,149,42,0.45); }
+.fare-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 2px solid var(--border);
+  color: var(--body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 11px 22px;
+  border-radius: var(--r-p);
+  transition: border-color var(--t2), color var(--t2), background var(--t2);
+}
+.fare-call-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §5  FULL SPECIFICATION TABLE
+   Static key/value table — content differs per car, markup is shared
+   ════════════════════════════════════════════════════════════════ */
+
+.car-details-section { background: var(--bg2); }
+
+.car-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.car-about-col h2     { margin-bottom: 18px; }
+.car-about-col p      { font-size: 0.93rem; color: var(--body); line-height: 1.85; margin-bottom: 16px; }
+
+.car-spec-col {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  padding: 28px;
+}
+.car-spec-col h3 {
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+}
+
+.car-spec-table { width: 100%; border-collapse: collapse; }
+.car-spec-table tr { border-bottom: 1px solid var(--border); }
+.car-spec-table tr:last-child { border-bottom: none; }
+.car-spec-table th,
+.car-spec-table td {
+  padding: 11px 0;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+.car-spec-table th {
+  color: var(--muted);
+  font-weight: 600;
+  width: 42%;
+}
+.car-spec-table td { color: var(--ink); font-weight: 600; text-align: right; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §6  BEST-FOR LIST
+   Sits inside the "About the car" column, below the description
+   ════════════════════════════════════════════════════════════════ */
+
+.car-best-for {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  padding: 22px;
+}
+.car-best-for h3 {
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.best-for-list { display: flex; flex-direction: column; gap: 9px; list-style: none; }
+.best-for-list li {
+  font-size: 0.86rem;
+  color: var(--body);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.best-for-list li::before { content: '✔'; color: var(--gold); font-size: 0.75rem; flex-shrink: 0; margin-top: 2px; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §7  IMPORTANT INFORMATION
+   Shared Terms & Conditions block, identical text on all 8 pages
+   ════════════════════════════════════════════════════════════════ */
+
+.car-terms-section { background: var(--bg); }
+
+.car-terms-box {
+  background: var(--card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--r-l);
+  padding: 28px 32px;
+}
+.car-terms-box h2 {
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.car-terms-box h2 svg { width: 20px; height: 20px; fill: var(--gold); flex-shrink: 0; }
+
+.car-terms-list { display: flex; flex-direction: column; gap: 12px; list-style: none; }
+.car-terms-list li {
+  font-size: 0.87rem;
+  color: var(--body);
+  line-height: 1.7;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.car-terms-list li::before { content: '•'; color: var(--gold); font-weight: 900; flex-shrink: 0; }
+.car-terms-list li a { color: var(--gold); font-weight: 600; }
+.car-terms-list li a:hover { color: var(--gold-dk); }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §8  POPULAR ROUTES CARDS
+   Each card carries data-route-key + data-car-key; car_rental.js
+   finds every .route-fare span and injects the live price.
+   ════════════════════════════════════════════════════════════════ */
+
+.car-routes-section { background: var(--bg2); }
+
+.route-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.route-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  padding: 22px;
+  transition: transform var(--t2), box-shadow var(--t2), border-color var(--t2);
+}
+.route-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-m);
+  border-color: var(--border-gold);
+}
+
+.route-card-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.route-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
+.route-card-info h3 { font-size: 0.94rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.route-card-info p  { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+.route-fare-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.route-fare {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  /* shimmer placeholder while waiting for JS to inject the real price */
+  display: inline-block;
+}
+.route-fare-note { font-size: 0.74rem; color: var(--muted); }
+
+.route-card-link {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap var(--t1);
+}
+.route-card-link:hover { gap: 8px; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §9  OTHER CARS GRID
+   Static links to the remaining 7 vehicles in the fleet
+   ════════════════════════════════════════════════════════════════ */
+
+.other-cars-section { background: var(--bg); }
+
+.other-cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.other-car-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  overflow: hidden;
+  display: block;
+  transition: transform var(--t2), box-shadow var(--t2), border-color var(--t2);
+}
+.other-car-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sh-l);
+  border-color: var(--border-gold);
+}
+
+.other-car-img-wrap {
+  background: linear-gradient(145deg, #F5F2EA, #ECE9E0);
+  padding: 18px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.other-car-img-wrap img {
+  max-height: 100px;
+  width: auto;
+  object-fit: contain;
+  transition: transform var(--t3);
+}
+.other-car-card:hover .other-car-img-wrap img { transform: scale(1.06); }
+
+.other-car-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.other-car-name { font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+.other-car-type { font-size: 0.74rem; color: var(--muted); }
+.other-car-rate  { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; color: var(--gold); margin-top: 4px; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §10 BOOKING CTA BAND
+   Final call-to-action strip near the bottom of every car page
+   ════════════════════════════════════════════════════════════════ */
+
+.car-cta-section {
+  background: linear-gradient(135deg, var(--gold-dk), var(--gold), var(--gold-lt));
+  padding: clamp(44px, 6vw, 64px) 0;
+}
+
+.car-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.car-cta-text h2 { color: #fff; margin-bottom: 8px; }
+.car-cta-text h2 em { font-style: italic; color: #fff; }
+.car-cta-text p  { color: rgba(255,255,255,0.85); font-size: 0.95rem; max-width: 460px; }
+
+.car-cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Extra WhatsApp-flavoured button variant used in the CTA band */
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 13px 30px;
+  border-radius: var(--r-p);
+  border: none;
+  white-space: nowrap;
+  background: #fff;
+  color: #128C7E;
+  box-shadow: var(--sh-s);
+  transition: transform var(--t2), box-shadow var(--t2);
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: var(--sh-m); }
+
+
+/* ════════════════════════════════════════════════════════════════
+   §11 SHARED SECTION HEADING HELPER
+   Used above multiple sections on this page (fares, details, routes…)
+   Reuses .label / .section-title / .sub already defined in ../style.css
+   — no redefinition needed here, this is just a layout note:
+   .car-section-header simply adds bottom margin before grids/tables.
+   ════════════════════════════════════════════════════════════════ */
+/* (intentionally no rules here beyond the margin already set in §4) */
+
+
+/* ════════════════════════════════════════════════════════════════
+   §12 ANIMATIONS
+   Reuses .reveal / .reveal-l / .reveal-r from ../style.css for
+   scroll-triggered fade+slide (handled by ../script.js — apply the
+   class names only, no new JS observer needed on these pages).
+   The two keyframes below are new and specific to car pages.
+   ════════════════════════════════════════════════════════════════ */
+
+/* Hero car image: gentle fade + scale-in on initial page load */
+@keyframes carHeroImageIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Fare-table loading spinner rotation */
+@keyframes carSpin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   §13 RESPONSIVE OVERRIDES
+   ════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .car-booking-layout { grid-template-columns: 1fr; gap: 32px; }
+  .car-details-grid   { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 900px) {
+  .car-hero-inner   { grid-template-columns: 1fr; gap: 32px; }
+  .car-hero-image-wrap { padding: 24px; }
+  .why-choose-grid  { grid-template-columns: 1fr; }
+  .car-cta-inner    { flex-direction: column; text-align: center; }
+  .car-cta-text p   { margin: 0 auto; }
+}
+
+@media (max-width: 700px) {
+  .car-hero-info h1     { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .car-spec-chips       { gap: 8px; }
+  .car-hero-ctas        { flex-direction: column; }
+  .car-hero-ctas .btn   { justify-content: center; }
+  .cbf-row              { grid-template-columns: 1fr; }
+  .fare-table           { font-size: 0.8rem; }
+  .fare-table thead th,
+  .fare-table tbody td  { padding: 10px; }
+  .fare-cta-strip       { flex-direction: column; }
+  .fare-book-btn,
+  .fare-call-btn        { justify-content: center; }
+  .car-cta-buttons      { flex-direction: column; width: 100%; }
+  .car-cta-buttons .btn,
+  .car-cta-buttons .btn-wa { justify-content: center; width: 100%; }
+}
+
+@media (max-width: 500px) {
+  .car-booking-form  { padding: 22px; }
+  .car-terms-box     { padding: 22px; }
+  .other-cars-grid   { grid-template-columns: repeat(2, 1fr); }
+}

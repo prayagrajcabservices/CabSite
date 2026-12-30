@@ -209,8 +209,22 @@ window.PCABFares = {
 window.renderFareTable = function(routeKey, containerId, imgBasePath) {
   imgBasePath = imgBasePath || '../assets/images/';
 
+  const published = window.PCABPublishedContent;
+  if (published) {
+    (published.vehicles || []).forEach(vehicle => {
+      const target = window.PCABFares.vehicles.find(item => item.key === (vehicle.id === 'honda-city' ? 'honda_city' : vehicle.id));
+      if (target) { target.perKm = Number(vehicle.rate); target.img = vehicle.image; }
+    });
+    (published.routeFares || []).forEach(item => {
+      const route = window.PCABFares.routes[item.id];
+      if (route) Object.entries(item.fares || {}).forEach(([id, fare]) => { route[id === 'honda-city' ? 'honda_city' : id] = Number(fare); });
+    });
+  }
+
   const container = document.getElementById(containerId);
   if (!container) return;
+  container.dataset.routeKey = routeKey;
+  container.dataset.imgBasePath = imgBasePath;
 
   const route    = window.PCABFares.routes[routeKey];
   const vehicles = window.PCABFares.vehicles;
@@ -223,10 +237,11 @@ window.renderFareTable = function(routeKey, containerId, imgBasePath) {
     const fare   = route[v.key];
     const price  = fare ? '₹' + fare.toLocaleString('en-IN') : 'Call us';
     const bClass = badgeClass[v.type] || 'fare-badge-sedan';
+    const imageSrc = /^https?:\/\//i.test(v.img) ? v.img : imgBasePath + v.img;
     return `
       <tr>
         <td>
-          <img class="fare-car-img" src="${imgBasePath}${v.img}" alt="${v.name}" loading="lazy"/>
+          <img class="fare-car-img" src="${imageSrc}" alt="${v.name}" loading="lazy"/>
           <strong class="fare-car-name">${v.name}</strong>
         </td>
         <td><span class="fare-badge ${bClass}">${v.type}</span></td>
@@ -259,3 +274,8 @@ window.renderFareTable = function(routeKey, containerId, imgBasePath) {
       <a href="tel:+919219881996" class="fare-call-btn">📞 Confirm Fare by Call</a>
     </div>`;
 };
+
+window.addEventListener('pcab:content-updated', function() {
+  const container = document.getElementById('fare-table-wrap');
+  if (container?.dataset.routeKey) window.renderFareTable(container.dataset.routeKey, container.id, container.dataset.imgBasePath);
+});

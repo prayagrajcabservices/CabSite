@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Site Admin | Prayagraj Cab</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js?v=1" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">🚕</span><span>Prayagraj <b>Cab</b><small>Site admin</small></span></a>
+      <button id="logout-button" class="button quiet" type="button" hidden>Sign out</button>
+    </header>
+
+    <section id="login-panel" class="login-card" aria-labelledby="login-title">
+      <div class="eyebrow">PRIVATE ADMIN AREA</div>
+      <h1 id="login-title">Sign in</h1>
+      <p>Sign in to edit draft content for the public website.</p>
+      <form id="login-form">
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="editor-panel" hidden>
+      <div class="page-heading">
+        <div><div class="eyebrow">CONTENT MANAGEMENT</div><h1>Website content</h1><p>Edit fares, vehicle images, and blog posts. Changes stay private until you publish.</p></div>
+        <div class="publish-box"><span id="publish-state" class="state-pill">Loading…</span><span id="publish-time" class="publish-time"></span></div>
+      </div>
+      <div class="toolbar">
+        <button id="view-published" class="button quiet" type="button">Load live version</button>
+        <button id="discard-draft" class="button quiet" type="button">Discard saved draft</button>
+        <span class="toolbar-spacer"></span>
+        <button id="save-draft" class="button secondary" type="button">Save draft</button>
+        <button id="publish-draft" class="button primary" type="button">Publish live</button>
+      </div>
+      <p id="editor-message" class="message" role="status"></p>
+
+      <section class="content-section" aria-labelledby="vehicles-heading">
+        <div class="section-heading"><div><div class="eyebrow">FLEET</div><h2 id="vehicles-heading">Car fares and images</h2></div><p>Rates are per kilometre. Image URLs must start with https:// or http://.</p></div>
+        <div id="vehicles-editor" class="vehicle-grid"></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="route-fares-heading">
+        <div class="section-heading"><div><div class="eyebrow">ROUTE MATRIX</div><h2 id="route-fares-heading">Trip fares by car</h2></div><p>Exact one-way, per-cab fares used by the vehicle and package fare tables.</p></div>
+        <div id="route-fares-editor" class="route-table-wrap"></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="packages-heading">
+        <div class="section-heading"><div><div class="eyebrow">TOURS</div><h2 id="packages-heading">Package fares</h2></div><p>These fares appear on the matching package cards and pages.</p></div>
+        <div id="packages-editor" class="package-grid"></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="posts-heading">
+        <div class="section-heading"><div><div class="eyebrow">BLOG</div><h2 id="posts-heading">Posts</h2></div><button id="add-post" class="button secondary" type="button">Add post</button></div>
+        <div id="posts-editor" class="posts-editor"></div>
+      </section>
+      <footer class="admin-footer">Drafts are visible only in this admin area. Publishing updates the live site content.</footer>
+    </section>
+  </main>
+</body>
+</html>

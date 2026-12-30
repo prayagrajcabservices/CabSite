@@ -131,58 +131,64 @@
     bookForm.addEventListener('submit', e => {
       e.preventDefault();
 
-      const btn = bookForm.querySelector('.fsub');
-      const original = btn.textContent;
+      if (!bookForm.reportValidity()) return;
 
-      // 🔹 Get form values (match your input IDs)
-      const inputs = bookForm.querySelectorAll('input');
+      const getValue = id => bookForm.querySelector(`#${id}`)?.value.trim() || '';
+      const detailedForm = bookForm.querySelector('#fname') !== null;
+      const selectedCar = detailedForm
+        ? bookForm.querySelector('input[name="carSelect"]:checked')?.value || 'Not selected'
+        : getValue('bcar') || 'Not selected';
 
-      const name = inputs[0]?.value || '';
-      const phone = inputs[1]?.value || '';
-      const pickup = inputs[2]?.value || '';
-      const drop = inputs[3]?.value || '';
-      const date = inputs[4]?.value || '';
-      const passengers = inputs[5]?.value || '';
+      const fields = detailedForm ? {
+        name: getValue('fname'),
+        phone: getValue('fphone'),
+        email: getValue('femail'),
+        tripType: getValue('tripType'),
+        pickup: getValue('ffrom'),
+        drop: getValue('fto'),
+        date: getValue('fdate'),
+        time: getValue('ftime'),
+        returnDate: getValue('freturn'),
+        passengers: getValue('fpax'),
+        luggage: getValue('fluggage'),
+        notes: getValue('fnotes')
+      } : {
+        name: getValue('bname'),
+        phone: getValue('bphone'),
+        pickup: getValue('bfrom'),
+        drop: getValue('bto'),
+        date: getValue('bdate'),
+        passengers: getValue('bpax')
+      };
 
-      const car = bookForm.querySelector('select')?.value || '';
+      const message = [
+        '*New Cab Booking*',
+        `Name: ${fields.name}`,
+        `Phone: ${fields.phone}`,
+        fields.email && `Email: ${fields.email}`,
+        fields.tripType && `Trip type: ${fields.tripType}`,
+        `Pickup: ${fields.pickup}`,
+        `Drop: ${fields.drop}`,
+        `Date: ${fields.date}`,
+        fields.time && `Time: ${fields.time}`,
+        fields.returnDate && `Return date: ${fields.returnDate}`,
+        `Passengers: ${fields.passengers}`,
+        fields.luggage && `Luggage: ${fields.luggage}`,
+        `Car: ${selectedCar}`,
+        fields.notes && `Notes: ${fields.notes}`
+      ].filter(Boolean).join('\n');
 
-      // 🔹 WhatsApp message
-      const message = `🚖 *New Cab Booking*
+      const whatsappURL = `https://wa.me/919219881996?text=${encodeURIComponent(message)}`;
 
-👤 Name: ${name}
-📞 Phone: ${phone}
-📍 Pickup: ${pickup}
-📍 Drop: ${drop}
-📅 Date: ${date}
-👥 Passengers: ${passengers}
-🚗 Car Type: ${car}`;
+      // Open directly during the submit gesture so browsers allow the WhatsApp tab.
+      window.open(whatsappURL, '_blank', 'noopener,noreferrer');
 
-      const encodedMsg = encodeURIComponent(message);
-
-      // 🔥 Replace with your number
-      const whatsappNumber = "919219881996";
-
-      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
-
-      // 🔹 UI behavior (same as your original)
-      btn.disabled = true;
-      btn.textContent = '⏳ Processing...';
-
-      setTimeout(() => {
-        btn.textContent = '✅ Booking Confirmed! We\'ll call you shortly.';
-        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
-
-        // 🔥 Open WhatsApp
-        window.open(whatsappURL, '_blank');
-
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.style.background = '';
-          btn.disabled = false;
-          bookForm.reset();
-        }, 4000);
-
-      }, 1200);
+      const btn = bookForm.querySelector('[type="submit"]');
+      if (btn) {
+        const original = btn.innerHTML;
+        btn.textContent = 'WhatsApp opened — tap Send to request booking';
+        window.setTimeout(() => { btn.innerHTML = original; }, 5000);
+      }
     });
   }
 
@@ -199,7 +205,7 @@
       const target = document.querySelector(a.getAttribute('href'));
       if (target) {
         e.preventDefault();
-        const offset = 80;
+        const offset = 160;
         window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
       }
     });
@@ -225,5 +231,102 @@
       lazyImgs.forEach(img => { if (img.dataset.src) img.src = img.dataset.src; });
     }
   }
+
+  /* Published admin content is optional: static pages remain usable when the CMS is not configured. */
+  async function applyPublishedContent() {
+    try {
+      const response = await fetch('/api/content', { cache: 'no-store' });
+      if (!response.ok) return;
+      const content = await response.json();
+      window.PCABPublishedContent = content;
+      const vehicles = Array.isArray(content.vehicles) ? content.vehicles : [];
+      const legacyVehicleKey = id => id === 'honda-city' ? 'honda_city' : id;
+      if (window.PCABFares) {
+        vehicles.forEach(vehicle => {
+          const current = window.PCABFares.vehicles?.find(item => item.key === legacyVehicleKey(vehicle.id));
+          if (current) { current.perKm = Number(vehicle.rate); current.img = vehicle.image; }
+        });
+        (content.routeFares || []).forEach(route => {
+          const target = window.PCABFares.routes?.[route.id];
+          if (target) Object.entries(route.fares || {}).forEach(([vehicleId, amount]) => { target[legacyVehicleKey(vehicleId)] = Number(amount); });
+        });
+      }
+      const vehicleFor = text => {
+        const value = String(text || '').toLowerCase();
+        return vehicles.find(vehicle => value.includes(String(vehicle.name).toLowerCase())) ||
+          vehicles.find(vehicle => value.includes(String(vehicle.id).replace(/-/g, ' '))) || null;
+      };
+
+      document.querySelectorAll('.car-card').forEach(card => {
+        const vehicle = vehicleFor(card.querySelector('h3,.car-pick-name')?.textContent || '');
+        if (!vehicle) return;
+        const price = card.querySelector('.car-price');
+        if (price?.firstChild) price.firstChild.nodeValue = `₹${Number(vehicle.rate).toLocaleString('en-IN')} `;
+      });
+      document.querySelectorAll('.car-pick-item').forEach(item => {
+        const vehicle = vehicleFor(item.querySelector('.car-pick-name')?.textContent || '');
+        if (!vehicle) return;
+        const price = item.querySelector('.car-pick-price');
+        if (price?.firstChild) price.firstChild.nodeValue = `₹${Number(vehicle.rate).toLocaleString('en-IN')}`;
+        const clickLabel = item.getAttribute('onclick');
+        if (clickLabel) item.setAttribute('onclick', clickLabel.replace(/'₹[\d,]+\/km'/, `'₹${vehicle.rate}/km'`));
+      });
+      document.querySelectorAll('#bcar option').forEach(option => {
+        const vehicle = vehicleFor(option.textContent);
+        if (vehicle) option.textContent = option.textContent.replace(/₹[\d,]+(?=\s*\/\s*km)/i, `₹${Number(vehicle.rate).toLocaleString('en-IN')}`);
+      });
+
+      const file = location.pathname.split('/').pop()?.toLowerCase() || '';
+      const carPageIds = { 'dzire.html': 'dzire', 'amaze.html': 'amaze', 'hondacity.html': 'honda-city', 'crysta.html': 'crysta', 'innova.html': 'innova', 'ertiga.html': 'ertiga', 'urbania.html': 'urbania', 'traveller.html': 'traveller' };
+      const heroVehicle = vehicles.find(item => item.id === carPageIds[file]);
+      if (heroVehicle) {
+        const rate = document.querySelector('.car-hero-rate');
+        if (rate?.firstChild) rate.firstChild.nodeValue = `₹${Number(heroVehicle.rate).toLocaleString('en-IN')}`;
+      }
+      document.querySelectorAll('img[alt]').forEach(img => {
+        const vehicle = vehicleFor(img.alt);
+        if (vehicle?.image) img.src = vehicle.image;
+      });
+      document.querySelectorAll('.dropdown a,.mobile-nav a,.nav-links a').forEach(link => {
+        const vehicle = vehicleFor(link.textContent);
+        if (!vehicle) return;
+        const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (/₹[\d,]+\s*\/\s*km/i.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(/₹[\d,]+(?=\s*\/\s*km)/i, `₹${Number(vehicle.rate).toLocaleString('en-IN')}`);
+        }
+      });
+
+      const packages = Array.isArray(content.packages) ? content.packages : [];
+      const packageFor = text => {
+        const value = String(text || '').toLowerCase();
+        return packages.find(item => value.includes(String(item.name).toLowerCase())) ||
+          packages.find(item => value.includes(String(item.id).replace(/-/g, ' '))) || null;
+      };
+      document.querySelectorAll('.pkg-price').forEach(price => {
+        const container = price.closest('article,.pkg-card') || price.parentElement;
+        const item = packageFor(container?.textContent);
+        if (!item) return;
+        const textNode = [...price.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+        if (textNode) textNode.nodeValue = `${item.fare} `;
+      });
+      const packagePageIds = { 'local.html': 'local', 'varansi.html': 'varanasi', 'triangle.html': 'triangle', 'ayodhya.html': 'ayodhya', 'gaya.html': 'gaya', 'lucknow.html': 'lucknow', 'airport.html': 'airport' };
+      const pagePackage = packages.find(item => item.id === packagePageIds[file]);
+      const fareMeta = document.querySelector('.pkg-hero-meta .phm-item:nth-child(2)');
+      const fareText = fareMeta && [...fareMeta.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+      if (pagePackage && fareText) fareText.nodeValue = ` ${pagePackage.fare}`;
+      document.querySelectorAll('.price-table tr').forEach(row => {
+        const label = row.querySelector('td:first-child')?.textContent || '';
+        const item = packageFor(label);
+        const value = row.querySelector('td:nth-child(2)');
+        if (item && value) value.textContent = item.fare;
+      });
+      window.dispatchEvent(new CustomEvent('pcab:content-updated'));
+    } catch (error) {
+      // The static website remains the fallback if Pages Functions or D1 are unavailable.
+    }
+  }
+
+  applyPublishedContent();
 
 })();

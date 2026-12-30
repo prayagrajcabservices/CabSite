@@ -172,7 +172,7 @@ section{padding:var(--py) 0}
   transition:box-shadow var(--t2);
 }
 .navbar.scrolled{box-shadow:0 4px 28px rgba(29,33,53,.10)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;min-width:0}
 
 /* Logo */
 .logo{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;font-size:1.42rem;font-weight:700;color:var(--ink);flex-shrink:0}
@@ -187,17 +187,17 @@ section{padding:var(--py) 0}
 .logo em{color:var(--gold);font-style:normal}
 
 /* Nav Links */
-.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;justify-content:center}
 .nav-links>li{position:relative}
 .nav-links>li>a{
   display:flex;align-items:center;gap:4px;
-  padding:8px 13px;border-radius:var(--r-s);
-  font-size:.875rem;font-weight:600;color:var(--body);
+  padding:8px 11px;border-radius:var(--r-s);
+  font-size:.84rem;font-weight:600;color:var(--body);
   transition:color var(--t1),background var(--t1);white-space:nowrap;
 }
 .nav-links>li>a:hover,.nav-links>li>a.active{color:var(--gold);background:var(--gold-pale)}
 .nav-links>li>a .arr{width:10px;height:10px;fill:currentColor;transition:transform var(--t1);margin-left:2px}
-.nav-links>li:hover>a .arr{transform:rotate(180deg)}
+.nav-links>li:hover>a .arr,.nav-links>li:focus-within>a .arr{transform:rotate(180deg)}
 
 /* Dropdown */
 .dropdown{
@@ -209,7 +209,10 @@ section{padding:var(--py) 0}
   box-shadow:0 20px 60px rgba(29,33,53,.13);
   transition:opacity var(--t2),transform var(--t2);z-index:100;
 }
-.nav-links>li:hover .dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+.dropdown::before{
+  content:'';position:absolute;left:0;right:0;top:-18px;height:18px;
+}
+.nav-links>li:hover .dropdown,.nav-links>li:focus-within .dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
 .dropdown a{
   display:flex;align-items:center;gap:9px;
   padding:9px 14px;border-radius:var(--r-s);
@@ -219,14 +222,19 @@ section{padding:var(--py) 0}
 .dropdown a:hover{color:var(--gold);background:var(--gold-pale)}
 
 /* Nav extras */
-.nav-phone{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--ink);white-space:nowrap}
+/* index.html — navbar action group (~line 186) */
+.nav-action-group{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-left:auto}
+/* Phone shown in topbar; hidden here to keep Book Now inside the container */
+.nav-phone{display:none;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .nav-phone svg{width:16px;height:16px;fill:var(--gold)}
+.nav-phone a{color:var(--ink)}
 .nav-phone small{color:var(--muted);font-weight:400;font-size:.7rem;display:block;line-height:1.2}
 .nav-cta{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;
   background:linear-gradient(135deg,var(--gold-lt),var(--gold))!important;
   color:#fff!important;font-weight:700!important;
-  padding:11px 24px!important;border-radius:var(--r-p)!important;
-  font-size:.875rem!important;box-shadow:var(--shadow-g);
+  padding:10px 20px!important;border-radius:var(--r-p)!important;
+  font-size:.84rem!important;box-shadow:var(--shadow-g);
   transition:transform var(--t1),box-shadow var(--t1),filter var(--t1)!important;
 }
 .nav-cta:hover{transform:translateY(-1px)!important;box-shadow:0 10px 28px rgba(201,149,42,.42)!important;filter:brightness(1.06)}
@@ -270,6 +278,14 @@ section{padding:var(--py) 0}
   position:absolute;inset:0;
   background:linear-gradient(115deg,rgba(29,33,53,.82) 0%,rgba(29,33,53,.55) 45%,rgba(29,33,53,.18) 100%);
 }
+/* index.html — homepage hero warmer overlay (~lines 235–280) */
+.hero .slide-overlay{
+  background:linear-gradient(115deg,rgba(29,33,53,.83) 0%,rgba(29,33,53,.52) 45%,rgba(28,22,10,.14) 100%);
+}
+/* index.html — hero slide backgrounds (~lines 236–269) */
+.slide-bg--1{background-image:url('https://prayagrajcab.com/assets/images/Main-1920x766.webp')}
+.slide-bg--2{background-image:url('https://prayagrajcab.com/assets/images/Main_2-1920x766.webp')}
+.slide-bg--3{background-image:url('https://prayagrajcab.com/assets/images/Main_3-1920x766.webp')}
 .slide-content{
   position:relative;z-index:2;height:100%;
   display:flex;flex-direction:column;justify-content:center;
@@ -294,7 +310,7 @@ section{padding:var(--py) 0}
 .slide-dots{position:absolute;bottom:36px;left:clamp(20px,6vw,110px);z-index:10;display:flex;align-items:center;gap:10px}
 .dot{width:30px;height:3px;border-radius:3px;cursor:pointer;background:rgba(255,255,255,.3);transition:width var(--t2),background var(--t2)}
 .dot.active{background:var(--gold-lt);width:52px}
-.slide-arrows{position:absolute;bottom:28px;right:40px;z-index:10;display:flex;gap:10px}
+.slide-arrows{position:absolute;bottom:110px;right:40px;z-index:10;display:flex;gap:10px}
 .sarrow{
   width:50px;height:50px;border-radius:50%;cursor:pointer;
   border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);
@@ -315,6 +331,8 @@ section{padding:var(--py) 0}
   text-align:center;min-width:120px;
 }
 .hstat strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);line-height:1}
+/* index.html — hero stats plus sign (~line 301) */
+.hstat-plus{font-size:1.2rem}
 .hstat span{font-size:.72rem;color:var(--body);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 
 /* ==================================================================
@@ -378,6 +396,24 @@ section{padding:var(--py) 0}
 }
 .car-img-box img{max-height:155px;width:auto;object-fit:contain;transition:transform var(--t3)}
 .car-card:hover .car-img-box img{transform:scale(1.05) translateY(-4px)}
+
+/* index.html fleet — full-width images, no clipping */
+.fleet-section .car-img-box{
+  padding:0;
+  height:auto;
+  overflow:visible;
+  display:block;
+  background:transparent;
+}
+.fleet-section .car-img-box img{
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:unset;
+  object-position:unset;
+}
+.fleet-section .car-card:hover .car-img-box img{transform:scale(1.03)}
+
 .car-body{padding:20px}
 .car-type{margin-bottom:8px}
 .car-name{font-size:1.38rem;margin-bottom:4px}
@@ -389,6 +425,27 @@ section{padding:var(--py) 0}
 .spec svg{width:14px;height:14px;fill:var(--gold)}
 .car-cta{display:block;width:100%;padding:11px;text-align:center;border-radius:var(--r-s);border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:.875rem;background:transparent;transition:all var(--t2)}
 .car-cta:hover{background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:#fff;box-shadow:var(--shadow-g);border-color:transparent}
+
+/* ==================================================================
+   HIGHLIGHT BAND — index.html (~lines 513–517)
+================================================================== */
+.highlight-band{
+  background:linear-gradient(135deg,var(--gold-dk),var(--gold),var(--gold-lt));
+  padding:36px 0;text-align:center;
+}
+.highlight-band p{
+  font-size:clamp(1rem,2vw,1.25rem);color:#fff;font-weight:600;
+  letter-spacing:.02em;
+}
+.highlight-band a{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:var(--gold-dk);
+  font-weight:700;font-size:.92rem;padding:12px 28px;
+  border-radius:var(--r-p);margin-left:20px;
+  box-shadow:0 4px 18px rgba(0,0,0,.18);
+  transition:transform var(--t2),box-shadow var(--t2);
+}
+.highlight-band a:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.25)}
 
 /* ==================================================================
    PACKAGES
@@ -457,6 +514,9 @@ section{padding:var(--py) 0}
 .book-section::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,149,42,.08) 0%,transparent 70%);top:-150px;right:-100px;pointer-events:none}
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .book-info h2{color:#fff;margin-bottom:16px}
+/* index.html — booking section labels (~lines 814–815) */
+.book-info .label{color:var(--gold-lt)}
+.book-info h2 em{color:var(--gold-lt)}
 .book-info p{color:rgba(255,255,255,.52);line-height:1.8;margin-bottom:30px;font-size:.97rem}
 .why-list{display:flex;flex-direction:column;gap:16px}
 .why-item{display:flex;align-items:flex-start;gap:14px}
@@ -498,6 +558,9 @@ section{padding:var(--py) 0}
 ================================================================== */
 footer{background:var(--bg-darker);border-top:1px solid rgba(255,255,255,.05);padding-top:64px}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.06)}
+/* index.html — footer logo overrides (~lines 890–894) */
+.footer-about .logo{margin-bottom:0}
+.footer-about .logo em{color:var(--gold-lt)}
 .footer-about p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.82;margin-top:16px}
 .footer-col h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--gold);margin-bottom:18px;font-family:'Plus Jakarta Sans',sans-serif}
 .footer-col ul{display:flex;flex-direction:column;gap:10px}
@@ -556,6 +619,24 @@ footer{background:var(--bg-darker);border-top:1px solid rgba(255,255,255,.05);pa
 .reveal-r{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
 .reveal-r.visible{opacity:1;transform:none}
 
+/* index.html — scroll reveal stagger delays */
+.delay-07{transition-delay:.07s}
+.delay-08{transition-delay:.08s}
+.delay-1{transition-delay:.1s}
+.delay-12{transition-delay:.12s}
+.delay-14{transition-delay:.14s}
+.delay-16{transition-delay:.16s}
+.delay-2{transition-delay:.2s}
+.delay-21{transition-delay:.21s}
+.delay-24{transition-delay:.24s}
+.delay-28{transition-delay:.28s}
+.delay-3{transition-delay:.3s}
+.delay-32{transition-delay:.32s}
+.delay-35{transition-delay:.35s}
+.delay-40{transition-delay:.4s}
+.delay-42{transition-delay:.42s}
+.delay-49{transition-delay:.49s}
+
 /* ==================================================================
    RESPONSIVE
 ================================================================== */
@@ -587,6 +668,11 @@ footer{background:var(--bg-darker);border-top:1px solid rgba(255,255,255,.05);pa
   .footer-grid{grid-template-columns:1fr;gap:32px}
   .footer-bottom{flex-direction:column;text-align:center}
   .slide-arrows{display:none}
+}
+@media(max-width:600px){
+  /* index.html — highlight band mobile (~lines 99–102) */
+  .highlight-band p{font-size:.95rem}
+  .highlight-band a{margin:14px auto 0;display:block;width:fit-content}
 }
 @media(max-width:500px){
   .trust-inner{grid-template-columns:1fr}
